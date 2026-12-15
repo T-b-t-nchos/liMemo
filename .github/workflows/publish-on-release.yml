@@ -1,0 +1,107 @@
+﻿name: 💡 | Publish
+
+on:
+  release:
+    types:
+      - created
+
+env:
+  PROJECT_NAME: liMemo
+  TARGET_FRAMEWORK: net10.0-windows
+  PUBLISH_TRIMMED: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime:
+          - win-x64
+          - win-x86
+          - win-arm64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        shell: pwsh
+        run: dotnet restore
+
+      - name: Publish
+        shell: pwsh
+        env:
+          RUNTIME: ${{ matrix.runtime }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          Write-Host "=== Publishing $env:PROJECT_NAME for $env:RUNTIME ==="
+
+          Push-Location $env:PROJECT_NAME
+
+          try {
+            if (Test-Path "bin") {
+              Remove-Item "bin" -Recurse -Force
+            }
+
+            New-Item -ItemType Directory -Path "bin" -Force | Out-Null
+
+            $extraFlags = @(
+              "-p:PublishReadyToRun=true"
+            )
+
+            dotnet publish `
+              -c Release `
+              -r $env:RUNTIME `
+              -f $env:TARGET_FRAMEWORK `
+              --self-contained true `
+              "-p:PublishTrimmed=$env:PUBLISH_TRIMMED" `
+              "-p:AssemblyName=$env:PROJECT_NAME" `
+              -p:PublishSingleFile=true `
+              $extraFlags `
+              -p:PublishDir=bin
+
+            Write-Host "--- bin contents ($env:RUNTIME) ---"
+            Get-ChildItem -Force bin | Format-Table -AutoSize
+
+            if (-not (Get-ChildItem -Force bin)) {
+              Write-Error "bin is empty for $env:RUNTIME"
+              exit 1
+            }
+
+            if (Test-Path "bin/Release") {
+              Remove-Item "bin/Release" -Recurse -Force
+            }
+
+            $zipPath = Join-Path (Get-Location).Path "..\$($env:PROJECT_NAME)_$($env:RUNTIME).zip"
+
+            if (Test-Path $zipPath) {
+              Remove-Item $zipPath -Force
+            }
+
+            Compress-Archive `
+              -Path "bin\*" `
+              -DestinationPath $zipPath `
+              -CompressionLevel Optimal
+
+            Write-Host "--- Published artifact ---"
+            Get-Item $zipPath | Format-List FullName, Length
+          }
+          finally {
+            Pop-Location
+          }
+
+      - name: Upload asset to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.PROJECT_NAME }}_${{ matrix.runtime }}.zip
