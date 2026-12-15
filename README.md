@@ -1,7 +1,7 @@
 ﻿
 # liMemo
 
-<sub>A one-line, light memo app.<sub>
+A one-line, light memo app.
 
 
 > [!CAUTION]
