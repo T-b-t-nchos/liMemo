@@ -1,8 +1,9 @@
 ﻿using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace liMemo.Models;
 
-internal class AppSettings
+internal partial class AppSettings
 {
     public string FontFamily { get; set; } = "Yu Gothic UI";
     public float FontSize { get; set; } = 11f;
@@ -36,9 +37,7 @@ internal class AppSettings
         Validate(DefaultWidth, 400, 8000, nameof(DefaultWidth));
 
         Validate(StartPosition, nameof(StartPosition));
-
         Validate(MessageDisplayMode, nameof(MessageDisplayMode));
-
         Validate(MultilinePasteMode, nameof(MultilinePasteMode));
     }
 
@@ -117,11 +116,11 @@ internal class AppSettings
         }
     }
 
+    [GeneratedRegex(@"^#[0-9A-Fa-f]{6}$")]
+    private static partial Regex ColorRegex();
+
     private static bool IsValidColor(string value)
     {
-        return System.Text.RegularExpressions.Regex.IsMatch(
-            value,
-            @"^#[0-9A-Fa-f]{6}$"
-        );
+        return ColorRegex().IsMatch(value);
     }
 }
