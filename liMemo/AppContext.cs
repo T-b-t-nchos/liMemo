@@ -4,7 +4,7 @@ using liMemo.Services;
 
 namespace liMemo;
 
-internal sealed class AppContext : ApplicationContext
+internal sealed partial class AppContext : ApplicationContext
 {
     private readonly HotkeyService _hotkeyService;
     private readonly TrayIconService _trayIconService;

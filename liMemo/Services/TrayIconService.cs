@@ -2,7 +2,7 @@
 
 namespace liMemo.Services;
 
-internal sealed class TrayIconService : IDisposable
+internal sealed partial class TrayIconService : IDisposable
 {
     private readonly NotifyIcon _notifyIcon;
     private readonly MenuOwnerWindow _ownerWindow;
@@ -173,7 +173,7 @@ internal sealed class TrayIconService : IDisposable
         _ownerWindow.Dispose();
     }
 
-    private sealed class MenuOwnerWindow : NativeWindow, IDisposable
+    private sealed partial class MenuOwnerWindow : NativeWindow, IDisposable
     {
         public MenuOwnerWindow()
         {
