@@ -1,27 +1,25 @@
-﻿# EditorConfig is awesome: https://EditorConfig.org
+# EditorConfig
+# https://editorconfig.org/
 
-# top-most EditorConfig file
 root = true
 
 [*]
+charset = utf-8
 end_of_line = crlf
-charset = utf-8-bom
+insert_final_newline = true
+trim_trailing_whitespace = true
 
 [*.cs]
 indent_style = space
 indent_size = 4
-trim_trailing_whitespace = false
-insert_final_newline = false
 
-# CS4014: この呼び出しは待機されなかったため、現在のメソッドの実行は呼び出しの完了を待たずに続行されます
+# C# diagnostics
 dotnet_diagnostic.CS4014.severity = silent
-
-# IDE0055: 書式設定ルール
 dotnet_diagnostic.IDE0055.severity = warning
 
-[*.js]
-# TS6385: 非推奨メソッド使用
-dotnet_diagnostic.TS6385.severity = none
+[*.{json,jsonc,yml,yaml,xml,config,props,targets,csproj,sln}]
+indent_style = space
+indent_size = 4
 
-# TS6387: 非推奨API使用
-dotnet_diagnostic.TS6387.severity = none
+[*.md]
+trim_trailing_whitespace = false
