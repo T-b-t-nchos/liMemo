@@ -27,6 +27,8 @@ public partial class MainForm : Form
         ForeColor = ColorTranslator.FromHtml(_settings.ForegroundColor);
         BackColor = ColorTranslator.FromHtml(_settings.BackgroundColor);
 
+        textBox.ForeColor = ForeColor;
+        textBox.BackColor = BackColor;
         textBox.Font = new Font(
             _settings.FontFamily,
             _settings.FontSize
