@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            textBox = new TextBox();
+            textBox = new Controls.CustomTextBox();
             SuspendLayout();
             // 
             // textBox
@@ -63,6 +63,6 @@
 
         #endregion
 
-        private TextBox textBox;
+        private Controls.CustomTextBox textBox;
     }
 }
