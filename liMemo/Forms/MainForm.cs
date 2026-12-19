@@ -40,6 +40,7 @@ public partial class MainForm : Form
             _settings.FontSize
         );
 
+        UpdateWindowPosition();
         UpdateTitleBarColor();
     }
 
@@ -48,7 +49,6 @@ public partial class MainForm : Form
         base.OnShown(e);
 
         UpdateWindowSize();
-        UpdateWindowPosition();
     }
 
     // Update the window size based on the text box font size
