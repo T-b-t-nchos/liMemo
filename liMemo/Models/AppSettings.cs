@@ -23,6 +23,18 @@ internal class AppSettings
         Validate(MarginY, 0, int.MaxValue, nameof(MarginY));
     }
 
+    public void CopyFrom(AppSettings source)
+    {
+        FontFamily = source.FontFamily;
+        FontSize = source.FontSize;
+
+        BackgroundColor = source.BackgroundColor;
+        ForegroundColor = source.ForegroundColor;
+
+        MarginX = source.MarginX;
+        MarginY = source.MarginY;
+    }
+
     private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)
     {
         if (string.IsNullOrWhiteSpace(value))
@@ -67,17 +79,5 @@ internal class AppSettings
             value,
             @"^#[0-9A-Fa-f]{6}$"
         );
-    }
-
-    public void CopyFrom(AppSettings source)
-    {
-        FontFamily = source.FontFamily;
-        FontSize = source.FontSize;
-
-        BackgroundColor = source.BackgroundColor;
-        ForegroundColor = source.ForegroundColor;
-
-        MarginX = source.MarginX;
-        MarginY = source.MarginY;
     }
 }
