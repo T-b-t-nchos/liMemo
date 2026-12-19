@@ -89,12 +89,11 @@ public partial class SettingsForm : Form
 
     private void InitializeDisplaySelector()
     {
-        Screen[] screens = Screen.AllScreens
+        Screen[] screens = [.. Screen.AllScreens
             .OrderByDescending(screen => screen.Primary)
-            .ThenBy(screen => screen.DeviceName)
-            .ToArray();
+            .ThenBy(screen => screen.DeviceName)];
 
-        DisplayOption[] options = screens
+        DisplayOption[] options = [.. screens
             .Select((screen, index) =>
             {
                 string primaryLabel = screen.Primary ? " (Primary)" : string.Empty;
@@ -105,8 +104,7 @@ public partial class SettingsForm : Form
                     $"Display {index + 1}{primaryLabel} — {resolution}",
                     screen.Primary
                 );
-            })
-            .ToArray();
+            })];
 
         displayComboBox.DataSource = options;
 
