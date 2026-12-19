@@ -132,8 +132,11 @@ public partial class MainForm : Form
 
     private void ShowMessage(string message, StatusText status)
     {
-        string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-        Text = DefaultTitle + $" - {status}: {message} ({nowTime})";
+        if (!_settings.hideTitleBar)
+        {
+            string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            Text = DefaultTitle + $" - {status}: {message} ({nowTime})";
+        }
     }
 
     private void textBox_KeyDown(object sender, KeyEventArgs e)
