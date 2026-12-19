@@ -30,6 +30,8 @@
             backgroundColorButton = new Button();
             foregroundColorLabel = new Label();
             foregroundColorButton = new Button();
+            themeLabel = new Label();
+            themeComboBox = new ComboBox();
             layoutGroupBox = new GroupBox();
             layoutTable = new TableLayoutPanel();
             marginXLabel = new Label();
@@ -88,7 +90,7 @@
             rootLayout.RowCount = 2;
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            rootLayout.Size = new Size(560, 556);
+            rootLayout.Size = new Size(560, 584);
             rootLayout.TabIndex = 0;
             // 
             // contentLayout
@@ -104,10 +106,10 @@
             contentLayout.Name = "contentLayout";
             contentLayout.Padding = new Padding(6);
             contentLayout.RowCount = 3;
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 150F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 178F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 132F));
-            contentLayout.Size = new Size(560, 500);
+            contentLayout.Size = new Size(560, 528);
             contentLayout.TabIndex = 0;
             // 
             // appearanceGroupBox
@@ -118,7 +120,7 @@
             appearanceGroupBox.Margin = new Padding(2, 2, 2, 4);
             appearanceGroupBox.Name = "appearanceGroupBox";
             appearanceGroupBox.Padding = new Padding(8);
-            appearanceGroupBox.Size = new Size(544, 144);
+            appearanceGroupBox.Size = new Size(544, 172);
             appearanceGroupBox.TabIndex = 0;
             appearanceGroupBox.TabStop = false;
             appearanceGroupBox.Text = "Appearance";
@@ -136,16 +138,19 @@
             appearanceLayout.Controls.Add(backgroundColorButton, 1, 2);
             appearanceLayout.Controls.Add(foregroundColorLabel, 0, 3);
             appearanceLayout.Controls.Add(foregroundColorButton, 1, 3);
+            appearanceLayout.Controls.Add(themeLabel, 0, 4);
+            appearanceLayout.Controls.Add(themeComboBox, 1, 4);
             appearanceLayout.Dock = DockStyle.Fill;
             appearanceLayout.Location = new Point(8, 24);
             appearanceLayout.Margin = new Padding(0);
             appearanceLayout.Name = "appearanceLayout";
-            appearanceLayout.RowCount = 4;
+            appearanceLayout.RowCount = 5;
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
-            appearanceLayout.Size = new Size(528, 112);
+            appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+            appearanceLayout.Size = new Size(528, 140);
             appearanceLayout.TabIndex = 0;
             // 
             // fontLabel
@@ -231,11 +236,31 @@
             foregroundColorButton.Text = "Select color...";
             foregroundColorButton.Click += foregroundColorButton_Click;
             // 
+            // themeLabel
+            // 
+            themeLabel.Dock = DockStyle.Fill;
+            themeLabel.Location = new Point(3, 112);
+            themeLabel.Name = "themeLabel";
+            themeLabel.Size = new Size(124, 28);
+            themeLabel.TabIndex = 8;
+            themeLabel.Text = "UI theme";
+            themeLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // themeComboBox
+            // 
+            themeComboBox.Dock = DockStyle.Fill;
+            themeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            themeComboBox.Location = new Point(133, 115);
+            themeComboBox.Name = "themeComboBox";
+            themeComboBox.Size = new Size(392, 23);
+            themeComboBox.TabIndex = 9;
+            themeComboBox.SelectedIndexChanged += SettingControl_ValueChanged;
+            // 
             // layoutGroupBox
             // 
             layoutGroupBox.Controls.Add(layoutTable);
             layoutGroupBox.Dock = DockStyle.Fill;
-            layoutGroupBox.Location = new Point(8, 158);
+            layoutGroupBox.Location = new Point(8, 186);
             layoutGroupBox.Margin = new Padding(2, 2, 2, 4);
             layoutGroupBox.Name = "layoutGroupBox";
             layoutGroupBox.Padding = new Padding(8);
@@ -402,7 +427,7 @@
             // 
             behaviorGroupBox.Controls.Add(behaviorTable);
             behaviorGroupBox.Dock = DockStyle.Fill;
-            behaviorGroupBox.Location = new Point(8, 364);
+            behaviorGroupBox.Location = new Point(8, 392);
             behaviorGroupBox.Margin = new Padding(2);
             behaviorGroupBox.Name = "behaviorGroupBox";
             behaviorGroupBox.Padding = new Padding(8);
@@ -538,7 +563,7 @@
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Dock = DockStyle.Fill;
             buttonPanel.FlowDirection = FlowDirection.RightToLeft;
-            buttonPanel.Location = new Point(0, 500);
+            buttonPanel.Location = new Point(0, 528);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.Padding = new Padding(8, 10, 8, 8);
@@ -584,7 +609,7 @@
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
             CancelButton = cancelButton;
-            ClientSize = new Size(560, 556);
+            ClientSize = new Size(560, 584);
             Controls.Add(rootLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -628,6 +653,8 @@
         private Button backgroundColorButton;
         private Label foregroundColorLabel;
         private Button foregroundColorButton;
+        private Label themeLabel;
+        private ComboBox themeComboBox;
 
         private GroupBox layoutGroupBox;
         private TableLayoutPanel layoutTable;

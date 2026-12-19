@@ -36,6 +36,8 @@ internal sealed partial class AppContext : ApplicationContext
             _settings = new AppSettings();
         }
 
+        ThemeService.SetApplicationTheme(_settings.Theme);
+
         _hotkeyService = new HotkeyService();
         _trayIconService = new TrayIconService();
 

@@ -104,8 +104,25 @@ internal static partial class NativeMethods
         int cbAttribute
     );
 
+    // Window theme related methods
+    [LibraryImport(
+        "uxtheme.dll",
+        EntryPoint = "SetWindowTheme",
+        StringMarshalling = StringMarshalling.Utf16
+    )]
+    internal static partial int SetWindowTheme(
+        IntPtr hwnd,
+        string? pszSubAppName,
+        string? pszSubIdList
+    );
+
     internal const int DWMWA_CAPTION_COLOR = 35;
     internal const int DWMWA_TEXT_COLOR = 36;
+
+    internal const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+    internal const int DWMWA_SYSTEMBACKDROP_TYPE = 38;
+
+    internal const uint DWMSBT_MAINWINDOW = 2;
 
 
     // Display related methods
@@ -181,5 +198,71 @@ internal static partial class NativeMethods
         public uint dmReserved2;
         public uint dmPanningWidth;
         public uint dmPanningHeight;
+    }
+
+    // Native menu theme related methods
+
+    [LibraryImport(
+        "kernel32.dll",
+        EntryPoint = "LoadLibraryW",
+        StringMarshalling = StringMarshalling.Utf16,
+        SetLastError = true
+    )]
+    private static partial IntPtr LoadLibrary(string lpLibFileName);
+
+    [LibraryImport(
+        "kernel32.dll",
+        EntryPoint = "GetProcAddress",
+        SetLastError = true
+    )]
+    private static partial IntPtr GetProcAddress(
+        IntPtr hModule,
+        IntPtr lpProcName
+    );
+
+    [UnmanagedFunctionPointer(CallingConvention.Winapi)]
+    private delegate int SetPreferredAppModeDelegate(int appMode);
+
+    [UnmanagedFunctionPointer(CallingConvention.Winapi)]
+    private delegate void FlushMenuThemesDelegate();
+
+    private static readonly IntPtr UxThemeModule =
+        LoadLibrary("uxtheme.dll");
+
+    private static readonly SetPreferredAppModeDelegate? SetPreferredAppModeFunction =
+        GetOrdinalFunction<SetPreferredAppModeDelegate>(135);
+
+    private static readonly FlushMenuThemesDelegate? FlushMenuThemesFunction =
+        GetOrdinalFunction<FlushMenuThemesDelegate>(136);
+
+    private static T? GetOrdinalFunction<T>(int ordinal)
+        where T : Delegate
+    {
+        if (UxThemeModule == IntPtr.Zero)
+        {
+            return null;
+        }
+
+        IntPtr address = GetProcAddress(
+            UxThemeModule,
+            new IntPtr(ordinal)
+        );
+
+        return address == IntPtr.Zero
+            ? null
+            : Marshal.GetDelegateForFunctionPointer<T>(address);
+    }
+
+    internal static void SetPreferredAppMode(bool darkMode)
+    {
+        // PreferredAppMode:
+        // 1 = AllowDark
+        // 3 = ForceLight
+
+        SetPreferredAppModeFunction?.Invoke(
+            darkMode ? 1 : 3
+        );
+
+        FlushMenuThemesFunction?.Invoke();
     }
 }

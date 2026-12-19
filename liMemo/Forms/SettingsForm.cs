@@ -35,6 +35,8 @@ public partial class SettingsForm : Form
 
         InitializeSettings();
         UpdateApplyButtonState();
+
+        ThemeService.Apply(this, _settings.Theme);
     }
 
     private void InitializeSettings()
@@ -45,6 +47,9 @@ public partial class SettingsForm : Form
 
         backgroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.BackgroundColor);
         foregroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.ForegroundColor);
+
+        themeComboBox.DataSource = Enum.GetValues<UiTheme>();
+        themeComboBox.SelectedItem = _settings.Theme;
 
         // Layout
         marginXNumeric.Value = _settings.MarginX;
@@ -318,6 +323,8 @@ public partial class SettingsForm : Form
             updatedSettings.BackgroundColor = ToHex(backgroundColorButton.BackColor);
             updatedSettings.ForegroundColor = ToHex(foregroundColorButton.BackColor);
 
+            updatedSettings.Theme = (UiTheme)themeComboBox.SelectedItem!;
+
             // Layout
             updatedSettings.MarginX = (int)marginXNumeric.Value;
             updatedSettings.MarginY = (int)marginYNumeric.Value;
@@ -380,6 +387,8 @@ public partial class SettingsForm : Form
             _settings.CopyFrom(updatedSettings);
             _appliedSettings.CopyFrom(updatedSettings);
 
+            ThemeService.Apply(this, _settings.Theme);
+
             SettingsApplied?.Invoke(this, EventArgs.Empty);
 
             UpdateApplyButtonState();
@@ -411,6 +420,11 @@ public partial class SettingsForm : Form
 
         currentSettings.BackgroundColor = ToHex(backgroundColorButton.BackColor);
         currentSettings.ForegroundColor = ToHex(foregroundColorButton.BackColor);
+
+        if (themeComboBox.SelectedItem is UiTheme theme)
+        {
+            currentSettings.Theme = theme;
+        }
 
         // Layout
         currentSettings.MarginX = (int)marginXNumeric.Value;
@@ -468,6 +482,7 @@ public partial class SettingsForm : Form
             left.FontSize == right.FontSize &&
             left.BackgroundColor == right.BackgroundColor &&
             left.ForegroundColor == right.ForegroundColor &&
+            left.Theme == right.Theme &&
             left.MarginX == right.MarginX &&
             left.MarginY == right.MarginY &&
             left.DefaultWidth == right.DefaultWidth &&

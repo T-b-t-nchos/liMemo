@@ -8,6 +8,8 @@ internal partial class AppSettings
     public string FontFamily { get; set; } = "Yu Gothic UI";
     public float FontSize { get; set; } = 11f;
 
+    public UiTheme Theme { get; set; } = UiTheme.Light;
+
     public string BackgroundColor { get; set; } = "#FFFFFF";
     public string ForegroundColor { get; set; } = "#000000";
 
@@ -35,6 +37,8 @@ internal partial class AppSettings
     {
         Validate(FontFamily, nameof(FontFamily));
         Validate(FontSize, 1f, 200f, nameof(FontSize));
+
+        Validate(Theme, nameof(Theme));
 
         Validate(BackgroundColor, nameof(BackgroundColor), IsValidColor);
         Validate(ForegroundColor, nameof(ForegroundColor), IsValidColor);
