@@ -1,4 +1,4 @@
-﻿namespace liMemo.Forms
+namespace liMemo.Forms
 {
     partial class MainForm
     {

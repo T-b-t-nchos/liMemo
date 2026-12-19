@@ -19,29 +19,29 @@ public partial class MainForm : Form
 
         _settings = settings;
 
-        Width = _settings.DefaultWidth;
+        Width = _settings.Display.DefaultWidth;
 
-        if (_settings.HideTitleBar)
+        if (_settings.Display.HideTitleBar)
         {
-            ControlBox = !_settings.HideTitleBar;
+            ControlBox = !_settings.Display.HideTitleBar;
             Text = string.Empty;
         }
 
-        textBox.PasteMode = _settings.MultilinePasteMode;
+        textBox.PasteMode = _settings.Input.MultilinePasteMode;
     }
 
     protected override void OnHandleCreated(EventArgs e)
     {
         base.OnHandleCreated(e);
 
-        ForeColor = ColorTranslator.FromHtml(_settings.ForegroundColor);
-        BackColor = ColorTranslator.FromHtml(_settings.BackgroundColor);
+        ForeColor = ColorTranslator.FromHtml(_settings.Appearance.ForegroundColor);
+        BackColor = ColorTranslator.FromHtml(_settings.Appearance.BackgroundColor);
 
         textBox.ForeColor = ForeColor;
         textBox.BackColor = BackColor;
         textBox.Font = new Font(
-            _settings.FontFamily,
-            _settings.FontSize
+            _settings.Appearance.FontFamily,
+            _settings.Appearance.FontSize
         );
 
         UpdateWindowPosition();
@@ -120,14 +120,14 @@ public partial class MainForm : Form
     {
         float dpiScale = DpiScale;
 
-        int marginX = (int)Math.Ceiling(_settings.MarginX * dpiScale);
-        int marginY = (int)Math.Ceiling(_settings.MarginY * dpiScale);
+        int marginX = (int)Math.Ceiling(_settings.Display.MarginX * dpiScale);
+        int marginY = (int)Math.Ceiling(_settings.Display.MarginY * dpiScale);
 
-        Screen targetScreen = Screen.AllScreens.FirstOrDefault(screen => string.Equals(screen.DeviceName, _settings.DisplayDeviceName, StringComparison.OrdinalIgnoreCase)) ?? Screen.PrimaryScreen ?? Screen.FromControl(this);
+        Screen targetScreen = Screen.AllScreens.FirstOrDefault(screen => string.Equals(screen.DeviceName, _settings.Display.DisplayDeviceName, StringComparison.OrdinalIgnoreCase)) ?? Screen.PrimaryScreen ?? Screen.FromControl(this);
 
         Rectangle workingArea = targetScreen.WorkingArea;
 
-        int x = _settings.StartPosition switch
+        int x = _settings.Display.StartPosition switch
         {
             Models.WindowPosition.TopLeft or
             Models.WindowPosition.CenterLeft or
@@ -147,7 +147,7 @@ public partial class MainForm : Form
             _ => workingArea.Left + marginX
         };
 
-        int y = _settings.StartPosition switch
+        int y = _settings.Display.StartPosition switch
         {
             Models.WindowPosition.TopLeft or
             Models.WindowPosition.TopCenter or

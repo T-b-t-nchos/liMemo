@@ -11,7 +11,7 @@ internal static class MessageService
 
     public static void Show(AppSettings settings, string message, MessageStatus status, Form? owner = null, Action<string>? titleBarAction = null)
     {
-        MessageDisplayMode displayMode = settings.MessageDisplayMode;
+        MessageDisplayMode displayMode = settings.Display.MessageDisplayMode;
 
         if (displayMode.HasFlag(MessageDisplayMode.Dialog))
         {
@@ -23,7 +23,7 @@ internal static class MessageService
             ShowWindowsNotification(message, status);
         }
 
-        if (displayMode.HasFlag(MessageDisplayMode.TitleBar) && !settings.HideTitleBar && titleBarAction is not null)
+        if (displayMode.HasFlag(MessageDisplayMode.TitleBar) && !settings.Display.HideTitleBar && titleBarAction is not null)
         {
             string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 

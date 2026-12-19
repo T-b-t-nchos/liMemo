@@ -41,48 +41,48 @@ public partial class SettingsForm : Form
         UpdateStartupStatus();
         UpdateApplyButtonState();
 
-        ThemeService.Apply(this, _settings.Theme);
+        ThemeService.Apply(this, _settings.Appearance.Theme);
     }
 
     private void InitializeSettings()
     {
         // Appearance
-        fontButton.Text = _settings.FontFamily;
-        fontSizeNumeric.Value = (decimal)_settings.FontSize;
+        fontButton.Text = _settings.Appearance.FontFamily;
+        fontSizeNumeric.Value = (decimal)_settings.Appearance.FontSize;
 
-        backgroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.BackgroundColor);
-        foregroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.ForegroundColor);
+        backgroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.Appearance.BackgroundColor);
+        foregroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.Appearance.ForegroundColor);
 
         themeComboBox.DataSource = Enum.GetValues<UiTheme>();
-        themeComboBox.SelectedItem = _settings.Theme;
+        themeComboBox.SelectedItem = _settings.Appearance.Theme;
 
         // Layout
-        marginXNumeric.Value = _settings.MarginX;
-        marginYNumeric.Value = _settings.MarginY;
-        defaultWidthNumeric.Value = _settings.DefaultWidth;
+        marginXNumeric.Value = _settings.Display.MarginX;
+        marginYNumeric.Value = _settings.Display.MarginY;
+        defaultWidthNumeric.Value = _settings.Display.DefaultWidth;
 
-        hideTitleBarCheckBox.Checked = _settings.HideTitleBar;
+        hideTitleBarCheckBox.Checked = _settings.Display.HideTitleBar;
 
         startPositionComboBox.DataSource = Enum.GetValues<WindowPosition>();
-        startPositionComboBox.SelectedItem = _settings.StartPosition;
+        startPositionComboBox.SelectedItem = _settings.Display.StartPosition;
 
         InitializeDisplaySelector();
 
         // Behavior
-        messageDialogCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.Dialog);
-        messageNotificationCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.WindowsNotification);
-        messageTitleBarCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.TitleBar);
+        messageDialogCheckBox.Checked = _settings.Display.MessageDisplayMode.HasFlag(MessageDisplayMode.Dialog);
+        messageNotificationCheckBox.Checked = _settings.Display.MessageDisplayMode.HasFlag(MessageDisplayMode.WindowsNotification);
+        messageTitleBarCheckBox.Checked = _settings.Display.MessageDisplayMode.HasFlag(MessageDisplayMode.TitleBar);
 
         multilinePasteModeComboBox.DataSource = Enum.GetValues<MultilinePasteMode>();
-        multilinePasteModeComboBox.SelectedItem = _settings.MultilinePasteMode;
+        multilinePasteModeComboBox.SelectedItem = _settings.Input.MultilinePasteMode;
 
-        _hotkeyKey = _settings.HotkeyKey;
-        _hotkeyModifiers = _settings.HotkeyModifiers;
+        _hotkeyKey = _settings.Hotkey.Key;
+        _hotkeyModifiers = _settings.Hotkey.Modifiers;
         UpdateHotkeyText();
 
         // Startup
-        startupEnabledCheckBox.Checked = _settings.StartupEnabled;
-        startupPathTextBox.Text = _settings.StartupExecutablePath;
+        startupEnabledCheckBox.Checked = _settings.Startup.Enabled;
+        startupPathTextBox.Text = _settings.Startup.ExecutablePath;
 
         _appliedSettings.CopyFrom(_settings);
     }
@@ -113,7 +113,7 @@ public partial class SettingsForm : Form
         DisplayOption? selectedDisplay = options.FirstOrDefault(
             option => string.Equals(
                 option.DeviceName,
-                _settings.DisplayDeviceName,
+                _settings.Display.DisplayDeviceName,
                 StringComparison.OrdinalIgnoreCase
             )
         );
@@ -143,7 +143,7 @@ public partial class SettingsForm : Form
 
     private void fontButton_Click(object? sender, EventArgs e)
     {
-        using Font initialFont = new(_settings.FontFamily, (float)fontSizeNumeric.Value);
+        using Font initialFont = new(_settings.Appearance.FontFamily, (float)fontSizeNumeric.Value);
 
         using FontDialog dialog = new()
         {
@@ -430,13 +430,13 @@ public partial class SettingsForm : Form
         using RegistryKey key = Registry.CurrentUser.CreateSubKey(StartupRegistryPath)
             ?? throw new InvalidOperationException("Unable to access the startup registry key.");
 
-        if (!settings.StartupEnabled)
+        if (!settings.Startup.Enabled)
         {
             key.DeleteValue(StartupRegistryValueName, false);
             return;
         }
 
-        string executablePath = Path.GetFullPath(settings.StartupExecutablePath);
+        string executablePath = Path.GetFullPath(settings.Startup.ExecutablePath);
 
         if (!File.Exists(executablePath))
         {
@@ -480,25 +480,25 @@ public partial class SettingsForm : Form
             updatedSettings.CopyFrom(_settings);
 
             // Appearance
-            updatedSettings.FontFamily = fontButton.Text;
-            updatedSettings.FontSize = (float)fontSizeNumeric.Value;
+            updatedSettings.Appearance.FontFamily = fontButton.Text;
+            updatedSettings.Appearance.FontSize = (float)fontSizeNumeric.Value;
 
-            updatedSettings.BackgroundColor = ToHex(backgroundColorButton.BackColor);
-            updatedSettings.ForegroundColor = ToHex(foregroundColorButton.BackColor);
+            updatedSettings.Appearance.BackgroundColor = ToHex(backgroundColorButton.BackColor);
+            updatedSettings.Appearance.ForegroundColor = ToHex(foregroundColorButton.BackColor);
 
-            updatedSettings.Theme = (UiTheme)themeComboBox.SelectedItem!;
+            updatedSettings.Appearance.Theme = (UiTheme)themeComboBox.SelectedItem!;
 
             // Layout
-            updatedSettings.MarginX = (int)marginXNumeric.Value;
-            updatedSettings.MarginY = (int)marginYNumeric.Value;
-            updatedSettings.DefaultWidth = (int)defaultWidthNumeric.Value;
+            updatedSettings.Display.MarginX = (int)marginXNumeric.Value;
+            updatedSettings.Display.MarginY = (int)marginYNumeric.Value;
+            updatedSettings.Display.DefaultWidth = (int)defaultWidthNumeric.Value;
 
-            updatedSettings.HideTitleBar = hideTitleBarCheckBox.Checked;
-            updatedSettings.StartPosition = (WindowPosition)startPositionComboBox.SelectedItem!;
+            updatedSettings.Display.HideTitleBar = hideTitleBarCheckBox.Checked;
+            updatedSettings.Display.StartPosition = (WindowPosition)startPositionComboBox.SelectedItem!;
 
             if (displayComboBox.SelectedItem is DisplayOption selectedDisplay)
             {
-                updatedSettings.DisplayDeviceName = selectedDisplay.Value;
+                updatedSettings.Display.DisplayDeviceName = selectedDisplay.Value;
             }
 
             // Behavior
@@ -519,21 +519,21 @@ public partial class SettingsForm : Form
                 displayMode |= MessageDisplayMode.TitleBar;
             }
 
-            updatedSettings.MessageDisplayMode = displayMode;
-            updatedSettings.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
+            updatedSettings.Display.MessageDisplayMode = displayMode;
+            updatedSettings.Input.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
 
             // Hotkey
-            updatedSettings.HotkeyKey = _hotkeyKey;
-            updatedSettings.HotkeyModifiers = _hotkeyModifiers;
+            updatedSettings.Hotkey.Key = _hotkeyKey;
+            updatedSettings.Hotkey.Modifiers = _hotkeyModifiers;
 
             // Startup
-            updatedSettings.StartupEnabled = startupEnabledCheckBox.Checked;
-            updatedSettings.StartupExecutablePath = startupPathTextBox.Text.Trim();
+            updatedSettings.Startup.Enabled = startupEnabledCheckBox.Checked;
+            updatedSettings.Startup.ExecutablePath = startupPathTextBox.Text.Trim();
 
             updatedSettings.Validate();
 
-            if (updatedSettings.StartupEnabled &&
-                !File.Exists(updatedSettings.StartupExecutablePath))
+            if (updatedSettings.Startup.Enabled &&
+                !File.Exists(updatedSettings.Startup.ExecutablePath))
             {
                 MessageBox.Show(
                     this,
@@ -547,7 +547,7 @@ public partial class SettingsForm : Form
             }
 
             // Register the new shortcut before applying the settings.
-            if (!_hotkeyService.Register(updatedSettings.HotkeyKey, updatedSettings.HotkeyModifiers))
+            if (!_hotkeyService.Register(updatedSettings.Hotkey.Key, updatedSettings.Hotkey.Modifiers))
             {
                 MessageBox.Show(
                     this,
@@ -566,7 +566,7 @@ public partial class SettingsForm : Form
             _settings.CopyFrom(updatedSettings);
             _appliedSettings.CopyFrom(updatedSettings);
 
-            ThemeService.Apply(this, _settings.Theme);
+            ThemeService.Apply(this, _settings.Appearance.Theme);
 
             SettingsApplied?.Invoke(this, EventArgs.Empty);
 
@@ -595,32 +595,32 @@ public partial class SettingsForm : Form
         currentSettings.CopyFrom(_appliedSettings);
 
         // Appearance
-        currentSettings.FontFamily = fontButton.Text;
-        currentSettings.FontSize = (float)fontSizeNumeric.Value;
+        currentSettings.Appearance.FontFamily = fontButton.Text;
+        currentSettings.Appearance.FontSize = (float)fontSizeNumeric.Value;
 
-        currentSettings.BackgroundColor = ToHex(backgroundColorButton.BackColor);
-        currentSettings.ForegroundColor = ToHex(foregroundColorButton.BackColor);
+        currentSettings.Appearance.BackgroundColor = ToHex(backgroundColorButton.BackColor);
+        currentSettings.Appearance.ForegroundColor = ToHex(foregroundColorButton.BackColor);
 
         if (themeComboBox.SelectedItem is UiTheme theme)
         {
-            currentSettings.Theme = theme;
+            currentSettings.Appearance.Theme = theme;
         }
 
         // Layout
-        currentSettings.MarginX = (int)marginXNumeric.Value;
-        currentSettings.MarginY = (int)marginYNumeric.Value;
-        currentSettings.DefaultWidth = (int)defaultWidthNumeric.Value;
+        currentSettings.Display.MarginX = (int)marginXNumeric.Value;
+        currentSettings.Display.MarginY = (int)marginYNumeric.Value;
+        currentSettings.Display.DefaultWidth = (int)defaultWidthNumeric.Value;
 
-        currentSettings.HideTitleBar = hideTitleBarCheckBox.Checked;
+        currentSettings.Display.HideTitleBar = hideTitleBarCheckBox.Checked;
 
         if (startPositionComboBox.SelectedItem is WindowPosition position)
         {
-            currentSettings.StartPosition = position;
+            currentSettings.Display.StartPosition = position;
         }
 
         if (displayComboBox.SelectedItem is DisplayOption selectedDisplay)
         {
-            currentSettings.DisplayDeviceName = selectedDisplay.Value;
+            currentSettings.Display.DisplayDeviceName = selectedDisplay.Value;
         }
 
         // Behavior
@@ -641,20 +641,20 @@ public partial class SettingsForm : Form
             displayMode |= MessageDisplayMode.TitleBar;
         }
 
-        currentSettings.MessageDisplayMode = displayMode;
+        currentSettings.Display.MessageDisplayMode = displayMode;
 
         if (multilinePasteModeComboBox.SelectedItem is MultilinePasteMode pasteMode)
         {
-            currentSettings.MultilinePasteMode = pasteMode;
+            currentSettings.Input.MultilinePasteMode = pasteMode;
         }
 
         // Hotkey
-        currentSettings.HotkeyKey = _hotkeyKey;
-        currentSettings.HotkeyModifiers = _hotkeyModifiers;
+        currentSettings.Hotkey.Key = _hotkeyKey;
+        currentSettings.Hotkey.Modifiers = _hotkeyModifiers;
 
         // Startup
-        currentSettings.StartupEnabled = startupEnabledCheckBox.Checked;
-        currentSettings.StartupExecutablePath = startupPathTextBox.Text.Trim();
+        currentSettings.Startup.Enabled = startupEnabledCheckBox.Checked;
+        currentSettings.Startup.ExecutablePath = startupPathTextBox.Text.Trim();
 
         bool settingsChanged = !SettingsAreEqual(currentSettings, _appliedSettings);
         bool startupRegistrationOutOfSync = IsStartupRegistrationOutOfSync(currentSettings);
@@ -666,39 +666,43 @@ public partial class SettingsForm : Form
     {
         string? registeredPath = GetRegisteredStartupPath();
 
-        if (!settings.StartupEnabled)
+        if (!settings.Startup.Enabled)
         {
             return registeredPath is not null;
         }
 
-        if (string.IsNullOrWhiteSpace(settings.StartupExecutablePath))
+        if (string.IsNullOrWhiteSpace(settings.Startup.ExecutablePath))
         {
             return registeredPath is not null;
         }
 
-        return registeredPath is null || !PathsEqual(registeredPath, settings.StartupExecutablePath);
+        return registeredPath is null || !PathsEqual(registeredPath, settings.Startup.ExecutablePath);
     }
 
     private static bool SettingsAreEqual(AppSettings left, AppSettings right)
     {
         return
-            left.FontFamily == right.FontFamily &&
-            left.FontSize == right.FontSize &&
-            left.BackgroundColor == right.BackgroundColor &&
-            left.ForegroundColor == right.ForegroundColor &&
-            left.Theme == right.Theme &&
-            left.MarginX == right.MarginX &&
-            left.MarginY == right.MarginY &&
-            left.DefaultWidth == right.DefaultWidth &&
-            left.HideTitleBar == right.HideTitleBar &&
-            left.StartPosition == right.StartPosition &&
-            left.DisplayDeviceName == right.DisplayDeviceName &&
-            left.MessageDisplayMode == right.MessageDisplayMode &&
-            left.MultilinePasteMode == right.MultilinePasteMode &&
-            left.HotkeyKey == right.HotkeyKey &&
-            left.HotkeyModifiers == right.HotkeyModifiers &&
-            left.StartupEnabled == right.StartupEnabled &&
-            left.StartupExecutablePath == right.StartupExecutablePath;
+            left.Appearance.FontFamily == right.Appearance.FontFamily &&
+            left.Appearance.FontSize == right.Appearance.FontSize &&
+            left.Appearance.BackgroundColor == right.Appearance.BackgroundColor &&
+            left.Appearance.ForegroundColor == right.Appearance.ForegroundColor &&
+            left.Appearance.Theme == right.Appearance.Theme &&
+
+            left.Display.MarginX == right.Display.MarginX &&
+            left.Display.MarginY == right.Display.MarginY &&
+            left.Display.DefaultWidth == right.Display.DefaultWidth &&
+            left.Display.HideTitleBar == right.Display.HideTitleBar &&
+            left.Display.StartPosition == right.Display.StartPosition &&
+            left.Display.DisplayDeviceName == right.Display.DisplayDeviceName &&
+            left.Display.MessageDisplayMode == right.Display.MessageDisplayMode &&
+
+            left.Input.MultilinePasteMode == right.Input.MultilinePasteMode &&
+
+            left.Hotkey.Key == right.Hotkey.Key &&
+            left.Hotkey.Modifiers == right.Hotkey.Modifiers &&
+
+            left.Startup.Enabled == right.Startup.Enabled &&
+            left.Startup.ExecutablePath == right.Startup.ExecutablePath;
     }
 
     private static string ToHex(Color color)

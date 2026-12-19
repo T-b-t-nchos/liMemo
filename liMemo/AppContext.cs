@@ -36,7 +36,7 @@ internal sealed partial class AppContext : ApplicationContext
             _settings = new AppSettings();
         }
 
-        ThemeService.SetApplicationTheme(_settings.Theme);
+        ThemeService.SetApplicationTheme(_settings.Appearance.Theme);
 
         _hotkeyService = new HotkeyService();
         _trayIconService = new TrayIconService();
@@ -50,8 +50,8 @@ internal sealed partial class AppContext : ApplicationContext
         PreloadMainForm();
 
         if (!_hotkeyService.Register(
-            _settings.HotkeyKey,
-            _settings.HotkeyModifiers
+            _settings.Hotkey.Key,
+            _settings.Hotkey.Modifiers
         ))
         {
             MessageBox.Show(
