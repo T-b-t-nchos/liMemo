@@ -19,7 +19,6 @@ internal sealed partial class AppContext : ApplicationContext
     {
         _settingsService = new SettingsService();
 
-        // Load application settings
         try
         {
             _settings = _settingsService.Load();
@@ -46,13 +45,15 @@ internal sealed partial class AppContext : ApplicationContext
         _trayIconService.ShowSettingsRequested += ShowSettingsForm;
         _trayIconService.ExitRequested += ExitApplication;
 
-        // Preload the main form
         PreloadMainForm();
 
-        if (!_hotkeyService.Register())
+        if (!_hotkeyService.Register(
+            _settings.HotkeyKey,
+            _settings.HotkeyModifiers
+        ))
         {
             MessageBox.Show(
-                "Failed to register Ctrl + Shift + Space.\n"
+                "Failed to register the configured shortcut.\n"
                 + "The shortcut may already be in use by another application.",
                 "liMemo",
                 MessageBoxButtons.OK,
@@ -60,7 +61,6 @@ internal sealed partial class AppContext : ApplicationContext
             );
         }
 
-        // Initialize the system tray icon
         _trayIconService.Initialize();
     }
 
@@ -100,11 +100,28 @@ internal sealed partial class AppContext : ApplicationContext
     {
         if (_settingsForm is null || _settingsForm.IsDisposed)
         {
-            _settingsForm = new SettingsForm(_settings);
+            _settingsForm = new SettingsForm(_settings, _hotkeyService);
 
             _settingsForm.FormClosed += (_, _) =>
             {
                 _settingsForm = null;
+            };
+
+            _settingsForm.SettingsApplied += (_, _) =>
+            {
+                try
+                {
+                    _settingsService.Save(_settings);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Failed to save settings.\n{ex.Message}",
+                        "liMemo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
             };
         }
 
@@ -118,23 +135,6 @@ internal sealed partial class AppContext : ApplicationContext
             _settingsForm.WindowState = FormWindowState.Normal;
         }
 
-        _settingsForm.SettingsApplied += (_, _) =>
-        {
-            try
-            {
-                _settingsService.Save(_settings);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    $"Failed to save settings.\n{ex.Message}",
-                    "liMemo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
-            }
-        };
-
         _settingsForm.Activate();
     }
 
@@ -145,7 +145,6 @@ internal sealed partial class AppContext : ApplicationContext
 
     protected override void ExitThreadCore()
     {
-        // Save application settings
         try
         {
             _settingsService.Save(_settings);
@@ -160,11 +159,9 @@ internal sealed partial class AppContext : ApplicationContext
             );
         }
 
-        // Dispose services
         _hotkeyService.Dispose();
         _trayIconService.Dispose();
 
-        // Close forms
         _mainForm?.Close();
         _settingsForm?.Close();
 

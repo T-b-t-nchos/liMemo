@@ -26,6 +26,11 @@ internal partial class AppSettings
 
     public MultilinePasteMode MultilinePasteMode { get; set; } = MultilinePasteMode.ReplaceLineBreaksWithSpaces;
 
+    public int HotkeyKey { get; set; } = 0x20;
+
+    public HotkeyModifiers HotkeyModifiers { get; set; } =
+        HotkeyModifiers.Control | HotkeyModifiers.Shift;
+
     public void Validate()
     {
         Validate(FontFamily, nameof(FontFamily));
@@ -41,6 +46,9 @@ internal partial class AppSettings
         Validate(StartPosition, nameof(StartPosition));
         Validate(MessageDisplayMode, nameof(MessageDisplayMode));
         Validate(MultilinePasteMode, nameof(MultilinePasteMode));
+
+        Validate(HotkeyKey, nameof(HotkeyKey));
+        Validate(HotkeyModifiers, nameof(HotkeyModifiers));
     }
 
     public void CopyFrom(AppSettings source)
@@ -94,7 +102,8 @@ internal partial class AppSettings
         }
     }
 
-    private static void Validate<TEnum>(TEnum value, string propertyName) where TEnum : struct, Enum
+    private static void Validate<TEnum>(TEnum value, string propertyName)
+        where TEnum : struct, Enum
     {
         if (typeof(TEnum).IsDefined(typeof(FlagsAttribute), false))
         {
@@ -111,6 +120,41 @@ internal partial class AppSettings
             }
         }
         else if (!Enum.IsDefined(value))
+        {
+            throw new InvalidDataException(
+                $"{propertyName} is invalid."
+            );
+        }
+    }
+
+    private static void Validate(int key, string propertyName)
+    {
+        // Valid virtual-key range.
+        if (key < 1 || key > 0xFF)
+        {
+            throw new InvalidDataException(
+                $"{propertyName} is invalid."
+            );
+        }
+
+        // Modifier keys cannot be used as the main key.
+        if (key is 0x10 or 0x11 or 0x12 or 0x5B or 0x5C)
+        {
+            throw new InvalidDataException(
+                $"{propertyName} cannot be a modifier key."
+            );
+        }
+    }
+
+    private static void Validate(HotkeyModifiers modifiers, string propertyName)
+    {
+        const HotkeyModifiers validModifiers =
+            HotkeyModifiers.Alt |
+            HotkeyModifiers.Control |
+            HotkeyModifiers.Shift;
+
+        if (modifiers == HotkeyModifiers.None ||
+            (modifiers & ~validModifiers) != 0)
         {
             throw new InvalidDataException(
                 $"{propertyName} is invalid."

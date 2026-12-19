@@ -53,6 +53,8 @@
             messageTitleBarCheckBox = new CheckBox();
             multilinePasteModeLabel = new Label();
             multilinePasteModeComboBox = new ComboBox();
+            hotkeyLabel = new Label();
+            hotkeyTextBox = new TextBox();
             buttonPanel = new FlowLayoutPanel();
             cancelButton = new Button();
             applyButton = new Button();
@@ -86,7 +88,7 @@
             rootLayout.RowCount = 2;
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            rootLayout.Size = new Size(560, 524);
+            rootLayout.Size = new Size(560, 556);
             rootLayout.TabIndex = 0;
             // 
             // contentLayout
@@ -104,8 +106,8 @@
             contentLayout.RowCount = 3;
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 150F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
-            contentLayout.Size = new Size(560, 468);
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 132F));
+            contentLayout.Size = new Size(560, 500);
             contentLayout.TabIndex = 0;
             // 
             // appearanceGroupBox
@@ -404,7 +406,7 @@
             behaviorGroupBox.Margin = new Padding(2);
             behaviorGroupBox.Name = "behaviorGroupBox";
             behaviorGroupBox.Padding = new Padding(8);
-            behaviorGroupBox.Size = new Size(544, 96);
+            behaviorGroupBox.Size = new Size(544, 128);
             behaviorGroupBox.TabIndex = 2;
             behaviorGroupBox.TabStop = false;
             behaviorGroupBox.Text = "Behavior";
@@ -418,14 +420,17 @@
             behaviorTable.Controls.Add(messagePanel, 1, 0);
             behaviorTable.Controls.Add(multilinePasteModeLabel, 0, 1);
             behaviorTable.Controls.Add(multilinePasteModeComboBox, 1, 1);
+            behaviorTable.Controls.Add(hotkeyLabel, 0, 2);
+            behaviorTable.Controls.Add(hotkeyTextBox, 1, 2);
             behaviorTable.Dock = DockStyle.Top;
             behaviorTable.Location = new Point(8, 24);
             behaviorTable.Margin = new Padding(0);
             behaviorTable.Name = "behaviorTable";
-            behaviorTable.RowCount = 2;
+            behaviorTable.RowCount = 3;
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
-            behaviorTable.Size = new Size(528, 64);
+            behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            behaviorTable.Size = new Size(528, 96);
             behaviorTable.TabIndex = 0;
             // 
             // messageDisplayLabel
@@ -504,6 +509,28 @@
             multilinePasteModeComboBox.TabIndex = 3;
             multilinePasteModeComboBox.SelectedIndexChanged += SettingControl_ValueChanged;
             // 
+            // hotkeyLabel
+            // 
+            hotkeyLabel.Dock = DockStyle.Fill;
+            hotkeyLabel.Location = new Point(3, 64);
+            hotkeyLabel.Name = "hotkeyLabel";
+            hotkeyLabel.Size = new Size(124, 32);
+            hotkeyLabel.TabIndex = 4;
+            hotkeyLabel.Text = "Shortcut key";
+            hotkeyLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // hotkeyTextBox
+            // 
+            hotkeyTextBox.Dock = DockStyle.Fill;
+            hotkeyTextBox.Location = new Point(133, 68);
+            hotkeyTextBox.Margin = new Padding(3, 4, 3, 4);
+            hotkeyTextBox.Name = "hotkeyTextBox";
+            hotkeyTextBox.ReadOnly = true;
+            hotkeyTextBox.Size = new Size(392, 23);
+            hotkeyTextBox.TabIndex = 5;
+            hotkeyTextBox.Enter += hotkeyTextBox_Enter;
+            hotkeyTextBox.KeyDown += hotkeyTextBox_KeyDown;
+            // 
             // buttonPanel
             // 
             buttonPanel.Controls.Add(cancelButton);
@@ -511,7 +538,7 @@
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Dock = DockStyle.Fill;
             buttonPanel.FlowDirection = FlowDirection.RightToLeft;
-            buttonPanel.Location = new Point(0, 468);
+            buttonPanel.Location = new Point(0, 500);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.Padding = new Padding(8, 10, 8, 8);
@@ -557,7 +584,7 @@
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
             CancelButton = cancelButton;
-            ClientSize = new Size(560, 524);
+            ClientSize = new Size(560, 556);
             Controls.Add(rootLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -578,6 +605,7 @@
             ((System.ComponentModel.ISupportInitialize)defaultWidthNumeric).EndInit();
             behaviorGroupBox.ResumeLayout(false);
             behaviorTable.ResumeLayout(false);
+            behaviorTable.PerformLayout();
             messagePanel.ResumeLayout(false);
             messagePanel.PerformLayout();
             buttonPanel.ResumeLayout(false);
@@ -628,6 +656,8 @@
 
         private Label multilinePasteModeLabel;
         private ComboBox multilinePasteModeComboBox;
+        private Label hotkeyLabel;
+        private TextBox hotkeyTextBox;
 
         private FlowLayoutPanel buttonPanel;
 

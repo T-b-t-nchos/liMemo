@@ -1,5 +1,6 @@
 ﻿using liMemo.Models;
 using liMemo.Native;
+using liMemo.Services;
 using System.Runtime.InteropServices;
 
 namespace liMemo.Forms;
@@ -10,6 +11,10 @@ public partial class SettingsForm : Form
 
     private readonly AppSettings _settings;
     private readonly AppSettings _appliedSettings = new();
+    private readonly HotkeyService _hotkeyService;
+
+    private int _hotkeyKey;
+    private HotkeyModifiers _hotkeyModifiers;
 
     private sealed record DisplayOption(string DeviceName, string DisplayName, bool IsPrimary)
     {
@@ -21,11 +26,12 @@ public partial class SettingsForm : Form
         public string Value => IsPrimary ? string.Empty : DeviceName;
     }
 
-    internal SettingsForm(AppSettings settings)
+    internal SettingsForm(AppSettings settings, HotkeyService hotkeyService)
     {
         InitializeComponent();
 
         _settings = settings;
+        _hotkeyService = hotkeyService;
 
         InitializeSettings();
         UpdateApplyButtonState();
@@ -60,6 +66,10 @@ public partial class SettingsForm : Form
         multilinePasteModeComboBox.DataSource = Enum.GetValues<MultilinePasteMode>();
         multilinePasteModeComboBox.SelectedItem = _settings.MultilinePasteMode;
 
+        _hotkeyKey = _settings.HotkeyKey;
+        _hotkeyModifiers = _settings.HotkeyModifiers;
+        UpdateHotkeyText();
+
         _appliedSettings.CopyFrom(_settings);
     }
 
@@ -74,7 +84,6 @@ public partial class SettingsForm : Form
             .Select((screen, index) =>
             {
                 string primaryLabel = screen.Primary ? " (Primary)" : string.Empty;
-
                 string resolution = GetDisplayResolution(screen.DeviceName);
 
                 return new DisplayOption(
@@ -95,7 +104,6 @@ public partial class SettingsForm : Form
             )
         );
 
-        // An empty setting means the primary display.
         selectedDisplay ??= options.FirstOrDefault(option => option.IsPrimary);
 
         displayComboBox.SelectedItem = selectedDisplay;
@@ -137,7 +145,11 @@ public partial class SettingsForm : Form
 
         fontButton.Text = dialog.Font.FontFamily.Name;
 
-        fontSizeNumeric.Value = Math.Clamp((decimal)dialog.Font.Size, fontSizeNumeric.Minimum, fontSizeNumeric.Maximum);
+        fontSizeNumeric.Value = Math.Clamp(
+            (decimal)dialog.Font.Size,
+            fontSizeNumeric.Minimum,
+            fontSizeNumeric.Maximum
+        );
 
         UpdateApplyButtonState();
     }
@@ -182,6 +194,90 @@ public partial class SettingsForm : Form
         UpdateApplyButtonState();
     }
 
+    private void hotkeyTextBox_Enter(object? sender, EventArgs e)
+    {
+        hotkeyTextBox.Text = $"Press new shortcut key... (current: {GetHotkeyText(_hotkeyKey, _hotkeyModifiers)})";
+        hotkeyTextBox.SelectAll();
+    }
+
+    private void hotkeyTextBox_KeyDown(object? sender, KeyEventArgs e)
+    {
+        e.SuppressKeyPress = true;
+        e.Handled = true;
+
+        if (e.KeyCode == Keys.Escape)
+        {
+            UpdateHotkeyText();
+            return;
+        }
+
+        Keys key = e.KeyCode;
+        Keys modifiers = e.Modifiers;
+
+        if (key is Keys.ControlKey or Keys.ShiftKey or Keys.Menu)
+        {
+            return;
+        }
+
+        HotkeyModifiers selectedModifiers = HotkeyModifiers.None;
+
+        if (modifiers.HasFlag(Keys.Control))
+        {
+            selectedModifiers |= HotkeyModifiers.Control;
+        }
+
+        if (modifiers.HasFlag(Keys.Shift))
+        {
+            selectedModifiers |= HotkeyModifiers.Shift;
+        }
+
+        if (modifiers.HasFlag(Keys.Alt))
+        {
+            selectedModifiers |= HotkeyModifiers.Alt;
+        }
+
+        if (selectedModifiers == HotkeyModifiers.None)
+        {
+            hotkeyTextBox.Text = "Please use Ctrl, Shift or Alt";
+            return;
+        }
+
+        _hotkeyKey = (int)key;
+        _hotkeyModifiers = selectedModifiers;
+
+        UpdateHotkeyText();
+        UpdateApplyButtonState();
+    }
+
+    private void UpdateHotkeyText()
+    {
+        hotkeyTextBox.Text = GetHotkeyText(_hotkeyKey, _hotkeyModifiers);
+    }
+
+    private static string GetHotkeyText(int key, HotkeyModifiers modifiers)
+    {
+        List<string> parts = [];
+
+        if (modifiers.HasFlag(HotkeyModifiers.Control))
+        {
+            parts.Add("Ctrl");
+        }
+
+        if (modifiers.HasFlag(HotkeyModifiers.Shift))
+        {
+            parts.Add("Shift");
+        }
+
+        if (modifiers.HasFlag(HotkeyModifiers.Alt))
+        {
+            parts.Add("Alt");
+        }
+
+        parts.Add(((Keys)key).ToString());
+
+        return string.Join(" + ", parts);
+    }
+
     private void SettingControl_ValueChanged(object? sender, EventArgs e)
     {
         UpdateApplyButtonState();
@@ -213,7 +309,6 @@ public partial class SettingsForm : Form
         try
         {
             AppSettings updatedSettings = new();
-
             updatedSettings.CopyFrom(_settings);
 
             // Appearance
@@ -229,7 +324,6 @@ public partial class SettingsForm : Form
             updatedSettings.DefaultWidth = (int)defaultWidthNumeric.Value;
 
             updatedSettings.HideTitleBar = hideTitleBarCheckBox.Checked;
-
             updatedSettings.StartPosition = (WindowPosition)startPositionComboBox.SelectedItem!;
 
             if (displayComboBox.SelectedItem is DisplayOption selectedDisplay)
@@ -256,13 +350,34 @@ public partial class SettingsForm : Form
             }
 
             updatedSettings.MessageDisplayMode = displayMode;
-            updatedSettings.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
+            updatedSettings.MultilinePasteMode =
+                (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
+
+            // Hotkey
+            updatedSettings.HotkeyKey = _hotkeyKey;
+            updatedSettings.HotkeyModifiers = _hotkeyModifiers;
 
             updatedSettings.Validate();
 
-            _settings.CopyFrom(updatedSettings);
+            // Register the new shortcut before applying the settings.
+            if (!_hotkeyService.Register(
+                updatedSettings.HotkeyKey,
+                updatedSettings.HotkeyModifiers
+            ))
+            {
+                MessageBox.Show(
+                    this,
+                    "The selected shortcut could not be registered.\n"
+                    + "It may already be in use by another application.",
+                    "Hotkey registration failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
 
-            // Update applied settings snapshot
+                return false;
+            }
+
+            _settings.CopyFrom(updatedSettings);
             _appliedSettings.CopyFrom(updatedSettings);
 
             SettingsApplied?.Invoke(this, EventArgs.Empty);
@@ -273,7 +388,13 @@ public partial class SettingsForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Invalid settings", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(
+                this,
+                ex.Message,
+                "Invalid settings",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
 
             return false;
         }
@@ -282,7 +403,6 @@ public partial class SettingsForm : Form
     private void UpdateApplyButtonState()
     {
         AppSettings currentSettings = new();
-
         currentSettings.CopyFrom(_appliedSettings);
 
         // Appearance
@@ -334,6 +454,10 @@ public partial class SettingsForm : Form
             currentSettings.MultilinePasteMode = pasteMode;
         }
 
+        // Hotkey
+        currentSettings.HotkeyKey = _hotkeyKey;
+        currentSettings.HotkeyModifiers = _hotkeyModifiers;
+
         applyButton.Enabled = !SettingsAreEqual(currentSettings, _appliedSettings);
     }
 
@@ -351,7 +475,9 @@ public partial class SettingsForm : Form
             left.StartPosition == right.StartPosition &&
             left.DisplayDeviceName == right.DisplayDeviceName &&
             left.MessageDisplayMode == right.MessageDisplayMode &&
-            left.MultilinePasteMode == right.MultilinePasteMode;
+            left.MultilinePasteMode == right.MultilinePasteMode &&
+            left.HotkeyKey == right.HotkeyKey &&
+            left.HotkeyModifiers == right.HotkeyModifiers;
     }
 
     private static string ToHex(Color color)
