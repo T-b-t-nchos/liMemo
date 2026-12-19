@@ -76,20 +76,9 @@ public partial class MainForm : Form
             TextFormatFlags.NoPadding
         ).Height;
 
-        textBox.Location = new Point(
-            horizontalPadding,
-            verticalPadding
-        );
-
-        textBox.Size = new Size(
-            ClientSize.Width - horizontalPadding * 2,
-            textHeight
-        );
-
         int windowHeight = textHeight + verticalPadding * 2;
 
         int nonClientHeight = Height - ClientSize.Height;
-
         int formHeight = windowHeight + nonClientHeight;
 
         // Lock the window height while allowing horizontal resizing
@@ -97,6 +86,16 @@ public partial class MainForm : Form
         MaximumSize = new Size(8000, formHeight);
 
         Height = formHeight;
+
+        textBox.Location = new Point(
+            horizontalPadding,
+            ClientSize.Height - textHeight - verticalPadding
+        );
+
+        textBox.Size = new Size(
+            ClientSize.Width - horizontalPadding * 2,
+            textHeight
+        );
     }
 
     // Update the title bar color
