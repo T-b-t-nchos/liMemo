@@ -94,13 +94,13 @@ public partial class MainForm : Form
     // Position the form at the bottom-left corner of the screen
     private void UpdateWindowPosition()
     {
-        const int MarginL = 16;
-        const int MarginB = 16;
+        int MarginX = _settings.MarginX;
+        int MarginY = _settings.MarginY;
 
         float dpiScale = DpiScale;
 
-        int marginLeft = (int)Math.Ceiling(MarginL * dpiScale);
-        int marginBottom = (int)Math.Ceiling(MarginB * dpiScale);
+        int marginLeft = (int)Math.Ceiling(MarginX * dpiScale);
+        int marginBottom = (int)Math.Ceiling(MarginY * dpiScale);
 
         Rectangle workingArea = Screen.FromControl(this).WorkingArea;
 

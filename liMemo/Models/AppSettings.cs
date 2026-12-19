@@ -8,6 +8,9 @@ internal class AppSettings
     public string BackgroundColor { get; set; } = "#FFFFFF";
     public string ForegroundColor { get; set; } = "#000000";
 
+    public int MarginX { get; set; } = 16;
+    public int MarginY { get; set; } = 16;
+
     public void Validate()
     {
         Validate(FontFamily, nameof(FontFamily));
@@ -73,5 +76,8 @@ internal class AppSettings
 
         BackgroundColor = source.BackgroundColor;
         ForegroundColor = source.ForegroundColor;
+
+        MarginX = source.MarginX;
+        MarginY = source.MarginY;
     }
 }
