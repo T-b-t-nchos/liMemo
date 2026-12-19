@@ -182,7 +182,7 @@ namespace liMemo.Forms
             fontButton.Size = new Size(392, 22);
             fontButton.TabIndex = 1;
             fontButton.Text = "Select font...";
-            fontButton.Click += fontButton_Click;
+            fontButton.Click += FontButton_Click;
             // 
             // fontSizeLabel
             // 
@@ -225,7 +225,7 @@ namespace liMemo.Forms
             backgroundColorButton.Size = new Size(150, 22);
             backgroundColorButton.TabIndex = 5;
             backgroundColorButton.Text = "Select color...";
-            backgroundColorButton.Click += backgroundColorButton_Click;
+            backgroundColorButton.Click += BackgroundColorButton_Click;
             // 
             // foregroundColorLabel
             // 
@@ -245,7 +245,7 @@ namespace liMemo.Forms
             foregroundColorButton.Size = new Size(150, 22);
             foregroundColorButton.TabIndex = 7;
             foregroundColorButton.Text = "Select color...";
-            foregroundColorButton.Click += foregroundColorButton_Click;
+            foregroundColorButton.Click += ForegroundColorButton_Click;
             // 
             // themeLabel
             // 
@@ -564,8 +564,8 @@ namespace liMemo.Forms
             hotkeyTextBox.ReadOnly = true;
             hotkeyTextBox.Size = new Size(392, 23);
             hotkeyTextBox.TabIndex = 5;
-            hotkeyTextBox.Enter += hotkeyTextBox_Enter;
-            hotkeyTextBox.KeyDown += hotkeyTextBox_KeyDown;
+            hotkeyTextBox.Enter += HotkeyTextBox_Enter;
+            hotkeyTextBox.KeyDown += HotkeyTextBox_KeyDown;
             // 
             // startupGroupBox
             // 
@@ -612,7 +612,7 @@ namespace liMemo.Forms
             startupEnabledCheckBox.Size = new Size(101, 19);
             startupEnabledCheckBox.TabIndex = 0;
             startupEnabledCheckBox.Text = "Enable startup";
-            startupEnabledCheckBox.CheckedChanged += startupEnabledCheckBox_CheckedChanged;
+            startupEnabledCheckBox.CheckedChanged += StartupEnabledCheckBox_CheckedChanged;
             // 
             // startupPathLabel
             // 
@@ -631,7 +631,7 @@ namespace liMemo.Forms
             startupPathTextBox.Name = "startupPathTextBox";
             startupPathTextBox.Size = new Size(308, 23);
             startupPathTextBox.TabIndex = 2;
-            startupPathTextBox.TextChanged += startupPathTextBox_TextChanged;
+            startupPathTextBox.TextChanged += StartupPathTextBox_TextChanged;
             // 
             // startupBrowseButton
             // 
@@ -642,7 +642,7 @@ namespace liMemo.Forms
             startupBrowseButton.TabIndex = 3;
             startupBrowseButton.Text = "Browse...";
             startupBrowseButton.UseVisualStyleBackColor = true;
-            startupBrowseButton.Click += startupBrowseButton_Click;
+            startupBrowseButton.Click += StartupBrowseButton_Click;
             // 
             // startupStatusLabel
             // 
@@ -679,7 +679,7 @@ namespace liMemo.Forms
             cancelButton.Size = new Size(85, 28);
             cancelButton.TabIndex = 0;
             cancelButton.Text = "Cancel";
-            cancelButton.Click += cancelButton_Click;
+            cancelButton.Click += CancelButton_Click;
             // 
             // applyButton
             // 
@@ -690,7 +690,7 @@ namespace liMemo.Forms
             applyButton.Size = new Size(85, 28);
             applyButton.TabIndex = 1;
             applyButton.Text = "Apply";
-            applyButton.Click += applyButton_Click;
+            applyButton.Click += ApplyButton_Click;
             // 
             // okButton
             // 
@@ -700,7 +700,7 @@ namespace liMemo.Forms
             okButton.Size = new Size(85, 28);
             okButton.TabIndex = 2;
             okButton.Text = "OK";
-            okButton.Click += okButton_Click;
+            okButton.Click += OkButton_Click;
             // 
             // SettingsForm
             // 

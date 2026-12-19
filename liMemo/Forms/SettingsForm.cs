@@ -139,7 +139,7 @@ public partial class SettingsForm : Form
             : "Unknown";
     }
 
-    private void fontButton_Click(object? sender, EventArgs e)
+    private void FontButton_Click(object? sender, EventArgs e)
     {
         using Font initialFont = new(_settings.Appearance.FontFamily, (float)fontSizeNumeric.Value);
 
@@ -166,7 +166,7 @@ public partial class SettingsForm : Form
         UpdateApplyButtonState();
     }
 
-    private void backgroundColorButton_Click(object? sender, EventArgs e)
+    private void BackgroundColorButton_Click(object? sender, EventArgs e)
     {
         using ColorDialog dialog = new()
         {
@@ -186,7 +186,7 @@ public partial class SettingsForm : Form
         UpdateApplyButtonState();
     }
 
-    private void foregroundColorButton_Click(object? sender, EventArgs e)
+    private void ForegroundColorButton_Click(object? sender, EventArgs e)
     {
         using ColorDialog dialog = new()
         {
@@ -206,13 +206,13 @@ public partial class SettingsForm : Form
         UpdateApplyButtonState();
     }
 
-    private void hotkeyTextBox_Enter(object? sender, EventArgs e)
+    private void HotkeyTextBox_Enter(object? sender, EventArgs e)
     {
         hotkeyTextBox.Text = $"Press new shortcut key... (current: {GetHotkeyText(_hotkeyKey, _hotkeyModifiers)})";
         hotkeyTextBox.SelectAll();
     }
 
-    private void hotkeyTextBox_KeyDown(object? sender, KeyEventArgs e)
+    private void HotkeyTextBox_KeyDown(object? sender, KeyEventArgs e)
     {
         e.SuppressKeyPress = true;
         e.Handled = true;
@@ -290,7 +290,7 @@ public partial class SettingsForm : Form
         return string.Join(" + ", parts);
     }
 
-    private void startupEnabledCheckBox_CheckedChanged(object? sender, EventArgs e)
+    private void StartupEnabledCheckBox_CheckedChanged(object? sender, EventArgs e)
     {
         startupPathTextBox.Enabled = startupEnabledCheckBox.Checked;
         startupBrowseButton.Enabled = startupEnabledCheckBox.Checked;
@@ -299,13 +299,13 @@ public partial class SettingsForm : Form
         UpdateApplyButtonState();
     }
 
-    private void startupPathTextBox_TextChanged(object? sender, EventArgs e)
+    private void StartupPathTextBox_TextChanged(object? sender, EventArgs e)
     {
         UpdateStartupStatus();
         UpdateApplyButtonState();
     }
 
-    private void startupBrowseButton_Click(object? sender, EventArgs e)
+    private void StartupBrowseButton_Click(object? sender, EventArgs e)
     {
         using OpenFileDialog dialog = new()
         {
@@ -449,12 +449,12 @@ public partial class SettingsForm : Form
         UpdateApplyButtonState();
     }
 
-    private void applyButton_Click(object? sender, EventArgs e)
+    private void ApplyButton_Click(object? sender, EventArgs e)
     {
         ApplySettings();
     }
 
-    private void okButton_Click(object? sender, EventArgs e)
+    private void OkButton_Click(object? sender, EventArgs e)
     {
         if (!ApplySettings())
         {
@@ -465,7 +465,7 @@ public partial class SettingsForm : Form
         Close();
     }
 
-    private void cancelButton_Click(object? sender, EventArgs e)
+    private void CancelButton_Click(object? sender, EventArgs e)
     {
         Close();
     }
