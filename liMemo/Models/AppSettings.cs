@@ -17,6 +17,8 @@ internal class AppSettings
 
     public MessageDisplayMode MessageDisplayMode { get; set; } = MessageDisplayMode.WindowsNotification;
 
+    public MultilinePasteMode MultilinePasteMode { get; set; } = MultilinePasteMode.ReplaceLineBreaksWithSpaces;
+
     public void Validate()
     {
         Validate(FontFamily, nameof(FontFamily));
@@ -31,6 +33,8 @@ internal class AppSettings
         Validate(StartPosition, nameof(StartPosition));
 
         Validate(MessageDisplayMode, nameof(MessageDisplayMode));
+
+        Validate(MultilinePasteMode, nameof(MultilinePasteMode));
     }
 
     public void CopyFrom(AppSettings source)
@@ -49,6 +53,8 @@ internal class AppSettings
         StartPosition = source.StartPosition;
 
         MessageDisplayMode = source.MessageDisplayMode;
+
+        MultilinePasteMode = source.MultilinePasteMode;
     }
 
     private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)

@@ -25,6 +25,8 @@ public partial class MainForm : Form
             ControlBox = !_settings.HideTitleBar;
             Text = string.Empty;
         }
+
+        textBox.PasteMode = _settings.MultilinePasteMode;
     }
 
     protected override void OnHandleCreated(EventArgs e)
