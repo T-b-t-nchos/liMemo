@@ -1,15 +1,21 @@
-﻿using liMemo.Native;
+﻿using liMemo.Models;
+using liMemo.Native;
 
 namespace liMemo.Forms;
 
 public partial class MainForm : Form
 {
     const string DefaultTitle = "liMemo";
+
+    private readonly AppSettings _settings;
+
     private float DpiScale => DeviceDpi / 96f;
 
-    public MainForm()
+    internal MainForm(AppSettings settings)
     {
         InitializeComponent();
+
+        _settings = settings;
 
         AutoScaleMode = AutoScaleMode.Dpi;
     }
@@ -18,17 +24,20 @@ public partial class MainForm : Form
     {
         base.OnHandleCreated(e);
 
-        ForeColor = AppColors.mainFgColor;
-        BackColor = AppColors.mainBgColor;
+        ForeColor = ColorTranslator.FromHtml(_settings.ForegroundColor);
+        BackColor = ColorTranslator.FromHtml(_settings.BackgroundColor);
 
-        textBox.Font = new Font("Yu Gothic UI", 11F);
+        textBox.Font = new Font(
+            _settings.FontFamily,
+            _settings.FontSize
+        );
 
         UpdateWindowSize();
         UpdateTitleBarColor();
         UpdateWindowPosition();
     }
 
-    // Update the size of the window based on the font size of the text box and the user-defined window size settings
+    // Update the window size based on the text box font size
     private void UpdateWindowSize()
     {
         const float VerticalPaddingRatio = 0.4f;
@@ -62,14 +71,14 @@ public partial class MainForm : Form
         int windowHeight = textHeight + verticalPadding * 2;
         int formHeight = windowHeight + (Height - ClientSize.Height);
 
-        // 縦幅のみ固定
+        // Lock the window height while allowing horizontal resizing
         MinimumSize = new Size(400, formHeight);
         MaximumSize = new Size(8000, formHeight);
 
         Height = formHeight;
     }
 
-    // Update TitleBar Color
+    // Update the title bar color
     private void UpdateTitleBarColor()
     {
         uint color = (uint)ColorTranslator.ToWin32(BackColor);
@@ -82,7 +91,7 @@ public partial class MainForm : Form
         );
     }
 
-    // Set the position of the form to the bottom left corner of the screen
+    // Position the form at the bottom-left corner of the screen
     private void UpdateWindowPosition()
     {
         const int MarginL = 16;

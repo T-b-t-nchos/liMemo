@@ -1,4 +1,5 @@
 ﻿using liMemo.Forms;
+using liMemo.Models;
 using liMemo.Services;
 
 namespace liMemo;
@@ -7,12 +8,35 @@ internal sealed class AppContext : ApplicationContext
 {
     private readonly HotkeyService _hotkeyService;
     private readonly TrayIconService _trayIconService;
+    private readonly SettingsService _settingsService;
+
+    private readonly AppSettings _settings;
 
     private MainForm? _mainForm;
     private SettingsForm? _settingsForm;
 
     public AppContext()
     {
+        _settingsService = new SettingsService();
+
+        // Load application settings
+        try
+        {
+            _settings = _settingsService.Load();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                $"Failed to load settings.\n{ex.Message}\n\n"
+                + "The application will start with default settings.",
+                "liMemo",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+
+            _settings = new AppSettings();
+        }
+
         _hotkeyService = new HotkeyService();
         _trayIconService = new TrayIconService();
 
@@ -22,27 +46,27 @@ internal sealed class AppContext : ApplicationContext
         _trayIconService.ShowSettingsRequested += ShowSettingsForm;
         _trayIconService.ExitRequested += ExitApplication;
 
-        // MainFormを事前生成
+        // Preload the main form
         PreloadMainForm();
 
         if (!_hotkeyService.Register())
         {
             MessageBox.Show(
-                "Ctrl + Shift + Space の登録に失敗しました。\n"
-                + "他のアプリケーションと競合している可能性があります。",
+                "Failed to register Ctrl + Shift + Space.\n"
+                + "The shortcut may already be in use by another application.",
                 "liMemo",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
             );
         }
 
-        // タスクトレイ初期化
+        // Initialize the system tray icon
         _trayIconService.Initialize();
     }
 
     private void PreloadMainForm()
     {
-        _mainForm = new MainForm();
+        _mainForm = new MainForm(_settings);
 
         _mainForm.FormClosed += (_, _) =>
         {
@@ -76,7 +100,7 @@ internal sealed class AppContext : ApplicationContext
     {
         if (_settingsForm is null || _settingsForm.IsDisposed)
         {
-            _settingsForm = new SettingsForm();
+            _settingsForm = new SettingsForm(_settings);
 
             _settingsForm.FormClosed += (_, _) =>
             {
@@ -104,11 +128,26 @@ internal sealed class AppContext : ApplicationContext
 
     protected override void ExitThreadCore()
     {
-        // サービスの解放
+        // Save application settings
+        try
+        {
+            _settingsService.Save(_settings);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                $"Failed to save settings.\n{ex.Message}",
+                "liMemo",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            );
+        }
+
+        // Dispose services
         _hotkeyService.Dispose();
         _trayIconService.Dispose();
 
-        // フォームの解放
+        // Close forms
         _mainForm?.Close();
         _settingsForm?.Close();
 
