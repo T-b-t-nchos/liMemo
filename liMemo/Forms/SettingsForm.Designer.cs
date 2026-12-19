@@ -86,7 +86,7 @@
             rootLayout.RowCount = 2;
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            rootLayout.Size = new Size(560, 588);
+            rootLayout.Size = new Size(560, 524);
             rootLayout.TabIndex = 0;
             // 
             // contentLayout
@@ -102,10 +102,10 @@
             contentLayout.Name = "contentLayout";
             contentLayout.Padding = new Padding(6);
             contentLayout.RowCount = 3;
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 233F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            contentLayout.Size = new Size(560, 532);
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 150F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            contentLayout.Size = new Size(560, 468);
             contentLayout.TabIndex = 0;
             // 
             // appearanceGroupBox
@@ -116,7 +116,7 @@
             appearanceGroupBox.Margin = new Padding(2, 2, 2, 4);
             appearanceGroupBox.Name = "appearanceGroupBox";
             appearanceGroupBox.Padding = new Padding(8);
-            appearanceGroupBox.Size = new Size(544, 164);
+            appearanceGroupBox.Size = new Size(544, 144);
             appearanceGroupBox.TabIndex = 0;
             appearanceGroupBox.TabStop = false;
             appearanceGroupBox.Text = "Appearance";
@@ -143,7 +143,7 @@
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             appearanceLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
-            appearanceLayout.Size = new Size(528, 132);
+            appearanceLayout.Size = new Size(528, 112);
             appearanceLayout.TabIndex = 0;
             // 
             // fontLabel
@@ -201,7 +201,7 @@
             // 
             // backgroundColorButton
             // 
-            backgroundColorButton.Dock = DockStyle.Left;
+            backgroundColorButton.Anchor = AnchorStyles.Left;
             backgroundColorButton.Location = new Point(133, 59);
             backgroundColorButton.Name = "backgroundColorButton";
             backgroundColorButton.Size = new Size(150, 22);
@@ -214,17 +214,17 @@
             foregroundColorLabel.Dock = DockStyle.Fill;
             foregroundColorLabel.Location = new Point(3, 84);
             foregroundColorLabel.Name = "foregroundColorLabel";
-            foregroundColorLabel.Size = new Size(124, 48);
+            foregroundColorLabel.Size = new Size(124, 28);
             foregroundColorLabel.TabIndex = 6;
             foregroundColorLabel.Text = "Foreground";
             foregroundColorLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // foregroundColorButton
             // 
-            foregroundColorButton.Dock = DockStyle.Left;
+            foregroundColorButton.Anchor = AnchorStyles.Left;
             foregroundColorButton.Location = new Point(133, 87);
             foregroundColorButton.Name = "foregroundColorButton";
-            foregroundColorButton.Size = new Size(150, 42);
+            foregroundColorButton.Size = new Size(150, 22);
             foregroundColorButton.TabIndex = 7;
             foregroundColorButton.Text = "Select color...";
             foregroundColorButton.Click += foregroundColorButton_Click;
@@ -233,11 +233,11 @@
             // 
             layoutGroupBox.Controls.Add(layoutTable);
             layoutGroupBox.Dock = DockStyle.Fill;
-            layoutGroupBox.Location = new Point(8, 178);
+            layoutGroupBox.Location = new Point(8, 158);
             layoutGroupBox.Margin = new Padding(2, 2, 2, 4);
             layoutGroupBox.Name = "layoutGroupBox";
             layoutGroupBox.Padding = new Padding(8);
-            layoutGroupBox.Size = new Size(544, 227);
+            layoutGroupBox.Size = new Size(544, 200);
             layoutGroupBox.TabIndex = 1;
             layoutGroupBox.TabStop = false;
             layoutGroupBox.Text = "Layout";
@@ -270,7 +270,7 @@
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
-            layoutTable.Size = new Size(528, 195);
+            layoutTable.Size = new Size(528, 168);
             layoutTable.TabIndex = 0;
             // 
             // marginXLabel
@@ -381,14 +381,14 @@
             displayLabel.Dock = DockStyle.Fill;
             displayLabel.Location = new Point(3, 140);
             displayLabel.Name = "displayLabel";
-            displayLabel.Size = new Size(124, 55);
+            displayLabel.Size = new Size(124, 28);
             displayLabel.TabIndex = 10;
             displayLabel.Text = "Display";
             displayLabel.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // displayComboBox
             // 
-            displayComboBox.Dock = DockStyle.Fill;
+            displayComboBox.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             displayComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             displayComboBox.Location = new Point(133, 143);
             displayComboBox.Name = "displayComboBox";
@@ -400,11 +400,11 @@
             // 
             behaviorGroupBox.Controls.Add(behaviorTable);
             behaviorGroupBox.Dock = DockStyle.Fill;
-            behaviorGroupBox.Location = new Point(8, 411);
+            behaviorGroupBox.Location = new Point(8, 364);
             behaviorGroupBox.Margin = new Padding(2);
             behaviorGroupBox.Name = "behaviorGroupBox";
             behaviorGroupBox.Padding = new Padding(8);
-            behaviorGroupBox.Size = new Size(544, 113);
+            behaviorGroupBox.Size = new Size(544, 96);
             behaviorGroupBox.TabIndex = 2;
             behaviorGroupBox.TabStop = false;
             behaviorGroupBox.Text = "Behavior";
@@ -511,7 +511,7 @@
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Dock = DockStyle.Fill;
             buttonPanel.FlowDirection = FlowDirection.RightToLeft;
-            buttonPanel.Location = new Point(0, 532);
+            buttonPanel.Location = new Point(0, 468);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.Padding = new Padding(8, 10, 8, 8);
@@ -557,7 +557,7 @@
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
             CancelButton = cancelButton;
-            ClientSize = new Size(560, 588);
+            ClientSize = new Size(560, 524);
             Controls.Add(rootLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
