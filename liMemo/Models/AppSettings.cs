@@ -1,4 +1,6 @@
-﻿namespace liMemo.Models;
+﻿using System.Reflection;
+
+namespace liMemo.Models;
 
 internal class AppSettings
 {
@@ -39,22 +41,15 @@ internal class AppSettings
 
     public void CopyFrom(AppSettings source)
     {
-        FontFamily = source.FontFamily;
-        FontSize = source.FontSize;
+        ArgumentNullException.ThrowIfNull(source);
 
-        BackgroundColor = source.BackgroundColor;
-        ForegroundColor = source.ForegroundColor;
-
-        MarginX = source.MarginX;
-        MarginY = source.MarginY;
-
-        HideTitleBar = source.HideTitleBar;
-
-        StartPosition = source.StartPosition;
-
-        MessageDisplayMode = source.MessageDisplayMode;
-
-        MultilinePasteMode = source.MultilinePasteMode;
+        foreach (PropertyInfo property in typeof(AppSettings).GetProperties())
+        {
+            if (property.CanWrite && property.CanRead)
+            {
+                property.SetValue(this, property.GetValue(source));
+            }
+        }
     }
 
     private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)
