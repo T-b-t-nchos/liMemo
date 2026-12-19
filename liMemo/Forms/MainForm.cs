@@ -59,7 +59,7 @@ public partial class MainForm : Form
         float fontSize = textBox.Font.Size;
         float dpiScale = DpiScale;
 
-        int horizontalPadding = (int)Math.Ceiling(11 * dpiScale);
+        int horizontalPadding = (int)Math.Ceiling(9 * dpiScale);
 
         int verticalPadding = (int)Math.Ceiling(
             fontSize * VerticalPaddingRatio * dpiScale
