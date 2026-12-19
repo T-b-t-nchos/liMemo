@@ -118,6 +118,7 @@ internal sealed partial class AppContext : ApplicationContext
             _settingsForm.WindowState = FormWindowState.Normal;
         }
 
+        _settingsForm.SettingsApplied += (_, _) =>
         _settingsForm.Activate();
     }
 

@@ -4,6 +4,8 @@ namespace liMemo.Forms;
 
 public partial class SettingsForm : Form
 {
+    public event EventHandler? SettingsApplied;
+
     private readonly AppSettings _settings;
     private readonly AppSettings _appliedSettings = new();
 
@@ -187,6 +189,8 @@ public partial class SettingsForm : Form
 
             // Update applied settings snapshot
             _appliedSettings.CopyFrom(updatedSettings);
+
+            SettingsApplied?.Invoke(this, EventArgs.Empty);
 
             UpdateApplyButtonState();
 
