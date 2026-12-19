@@ -566,15 +566,15 @@
             buttonPanel.Location = new Point(0, 528);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
-            buttonPanel.Padding = new Padding(8, 10, 8, 8);
+            buttonPanel.Padding = new Padding(8, 10, 0, 8);
             buttonPanel.Size = new Size(560, 56);
             buttonPanel.TabIndex = 1;
             buttonPanel.WrapContents = false;
             // 
             // cancelButton
             // 
-            cancelButton.Location = new Point(455, 14);
-            cancelButton.Margin = new Padding(4);
+            cancelButton.Location = new Point(467, 14);
+            cancelButton.Margin = new Padding(4, 4, 0, 4);
             cancelButton.Name = "cancelButton";
             cancelButton.Size = new Size(85, 28);
             cancelButton.TabIndex = 0;
@@ -584,7 +584,7 @@
             // applyButton
             // 
             applyButton.Enabled = false;
-            applyButton.Location = new Point(362, 14);
+            applyButton.Location = new Point(374, 14);
             applyButton.Margin = new Padding(4);
             applyButton.Name = "applyButton";
             applyButton.Size = new Size(85, 28);
@@ -594,7 +594,7 @@
             // 
             // okButton
             // 
-            okButton.Location = new Point(269, 14);
+            okButton.Location = new Point(281, 14);
             okButton.Margin = new Padding(4);
             okButton.Name = "okButton";
             okButton.Size = new Size(85, 28);
