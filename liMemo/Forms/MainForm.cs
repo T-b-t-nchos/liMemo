@@ -130,7 +130,7 @@ public partial class MainForm : Form
         );
     }
 
-    private void SetTitle(string message, StatusText status)
+    private void ShowMessage(string message, StatusText status)
     {
         string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
         Text = DefaultTitle + $" - {status}: {message} ({nowTime})";
@@ -145,11 +145,11 @@ public partial class MainForm : Form
             try
             {
                 Clipboard.SetText(textBox.Text);
-                SetTitle("Copied to clipboard", StatusText.Success);
+                ShowMessage("Copied to clipboard", StatusText.Success);
             }
             catch
             {
-                SetTitle("Copy failed", StatusText.Error);
+                ShowMessage("Copy failed", StatusText.Error);
             }
         }
         else if (e.KeyCode == Keys.Escape)
