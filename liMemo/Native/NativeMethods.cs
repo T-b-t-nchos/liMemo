@@ -2,19 +2,21 @@
 
 namespace liMemo.Native;
 
-internal static class NativeMethods
+internal static partial class NativeMethods
 {
-    //Hotkey related methods
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern bool RegisterHotKey(
+    // Hotkey related methods
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool RegisterHotKey(
         IntPtr hWnd,
         int id,
         uint fsModifiers,
         uint vk
     );
 
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern bool UnregisterHotKey(
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool UnregisterHotKey(
         IntPtr hWnd,
         int id
     );
@@ -27,24 +29,26 @@ internal static class NativeMethods
     internal const uint MOD_WIN = 0x0008;
 
 
-    //Context menu related methods
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern IntPtr CreatePopupMenu();
+    // Context menu related methods
+    [LibraryImport("user32.dll", SetLastError = true)]
+    internal static partial IntPtr CreatePopupMenu();
 
-    [DllImport(
+    [LibraryImport(
         "user32.dll",
-        CharSet = CharSet.Unicode,
-        SetLastError = true
+        EntryPoint = "AppendMenuW",
+        SetLastError = true,
+        StringMarshalling = StringMarshalling.Utf16
     )]
-    internal static extern bool AppendMenuW(
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool AppendMenuW(
         IntPtr hMenu,
         uint uFlags,
         nuint uIDNewItem,
         string? lpNewItem
     );
 
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern uint TrackPopupMenu(
+    [LibraryImport("user32.dll", SetLastError = true)]
+    internal static partial uint TrackPopupMenu(
         IntPtr hMenu,
         uint uFlags,
         int x,
@@ -54,17 +58,21 @@ internal static class NativeMethods
         IntPtr prcRect
     );
 
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern bool DestroyMenu(IntPtr hMenu);
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool DestroyMenu(IntPtr hMenu);
 
-    [DllImport("user32.dll")]
-    internal static extern bool GetCursorPos(out POINT lpPoint);
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool GetCursorPos(out POINT lpPoint);
 
-    [DllImport("user32.dll")]
-    internal static extern bool SetForegroundWindow(IntPtr hWnd);
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool SetForegroundWindow(IntPtr hWnd);
 
-    [DllImport("user32.dll", SetLastError = true)]
-    internal static extern bool PostMessage(
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool PostMessage(
         IntPtr hWnd,
         uint msg,
         IntPtr wParam,
@@ -87,10 +95,9 @@ internal static class NativeMethods
     }
 
 
-
-    //Window message constants
-    [DllImport("dwmapi.dll")]
-    internal static extern int DwmSetWindowAttribute(
+    // Window message constants
+    [LibraryImport("dwmapi.dll")]
+    internal static partial int DwmSetWindowAttribute(
         IntPtr hwnd,
         int dwAttribute,
         ref uint pvAttribute,
