@@ -10,29 +10,60 @@ internal class AppSettings
 
     public void Validate()
     {
-        if (string.IsNullOrWhiteSpace(FontFamily))
-        {
-            throw new InvalidDataException("Font family is not specified.");
-        }
+        Validate(FontFamily, nameof(FontFamily));
+        Validate(FontSize, 1f, 200f, nameof(FontSize));
 
-        if (FontSize < 1f || FontSize > 200f)
-        {
-            throw new InvalidDataException("Font size is invalid.");
-        }
+        Validate(BackgroundColor, nameof(BackgroundColor), IsValidColor);
+        Validate(ForegroundColor, nameof(ForegroundColor), IsValidColor);
 
-        ValidateColor(BackgroundColor);
-        ValidateColor(ForegroundColor);
+        Validate(MarginX, 0, int.MaxValue, nameof(MarginX));
+        Validate(MarginY, 0, int.MaxValue, nameof(MarginY));
     }
 
-    private static void ValidateColor(string color)
+    private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)
     {
-        if (!System.Text.RegularExpressions.Regex.IsMatch(
-            color,
-            @"^#[0-9A-Fa-f]{6}$"
-        ))
+        if (string.IsNullOrWhiteSpace(value))
         {
-            throw new InvalidDataException($"Invalid color value: {color}");
+            throw new InvalidDataException(
+                $"{propertyName} must not be empty."
+            );
         }
+
+        if (predicate is not null && !predicate(value))
+        {
+            throw new InvalidDataException(
+                $"{propertyName} is invalid."
+            );
+        }
+    }
+
+    private static void Validate(int value, int min, int max, string propertyName)
+    {
+        if (value < min || value > max)
+        {
+            throw new InvalidDataException(
+                $"{propertyName} must be between {min} and {max}."
+            );
+        }
+    }
+
+    private static void Validate(float value, float min, float max, string propertyName)
+    {
+        if (float.IsNaN(value) || float.IsInfinity(value)
+            || value < min || value > max)
+        {
+            throw new InvalidDataException(
+                $"{propertyName} must be between {min} and {max}."
+            );
+        }
+    }
+
+    private static bool IsValidColor(string value)
+    {
+        return System.Text.RegularExpressions.Regex.IsMatch(
+            value,
+            @"^#[0-9A-Fa-f]{6}$"
+        );
     }
 
     public void CopyFrom(AppSettings source)
