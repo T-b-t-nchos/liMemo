@@ -54,7 +54,11 @@ public partial class MainForm : Form
         );
 
         int textHeight = TextRenderer.MeasureText(
-            "Ag",
+            "abcdefghijklmnopqrstuvwxyz" +
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+            "0123456789" +
+            "!@#$%^&*()-+" +
+            "あア漢",
             textBox.Font,
             Size.Empty,
             TextFormatFlags.NoPadding
