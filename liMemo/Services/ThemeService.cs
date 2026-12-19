@@ -94,7 +94,12 @@ internal static class ThemeService
                     break;
 
                 case Button button:
-                    button.BackColor = controlColor;
+                    if (button.Name != "backgroundColorButton"
+                        && button.Name != "foregroundColorButton")
+                    {
+                        button.BackColor = controlColor;
+                    }
+
                     button.ForeColor = foreColor;
                     break;
 
