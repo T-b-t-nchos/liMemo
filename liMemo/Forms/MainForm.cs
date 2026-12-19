@@ -5,10 +5,13 @@ namespace liMemo.Forms;
 public partial class MainForm : Form
 {
     const string DefaultTitle = "liMemo";
+    private float DpiScale => DeviceDpi / 96f;
 
     public MainForm()
     {
         InitializeComponent();
+
+        AutoScaleMode = AutoScaleMode.Dpi;
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -31,9 +34,13 @@ public partial class MainForm : Form
         const float VerticalPaddingRatio = 0.4f;
 
         float fontSize = textBox.Font.Size;
+        float dpiScale = DpiScale;
 
-        int horizontalPadding = 11;
-        int verticalPadding = (int)Math.Ceiling(fontSize * VerticalPaddingRatio);
+        int horizontalPadding = (int)Math.Ceiling(11 * dpiScale);
+
+        int verticalPadding = (int)Math.Ceiling(
+            fontSize * VerticalPaddingRatio * dpiScale
+        );
 
         int textHeight = TextRenderer.MeasureText(
             "Ag",
@@ -81,11 +88,16 @@ public partial class MainForm : Form
         const int MarginL = 16;
         const int MarginB = 16;
 
+        float dpiScale = DpiScale;
+
+        int marginLeft = (int)Math.Ceiling(MarginL * dpiScale);
+        int marginBottom = (int)Math.Ceiling(MarginB * dpiScale);
+
         Rectangle workingArea = Screen.FromControl(this).WorkingArea;
 
         Location = new Point(
-            workingArea.Left + MarginL,
-            workingArea.Bottom - Height - MarginB
+            workingArea.Left + marginLeft,
+            workingArea.Bottom - Height - marginBottom
         );
     }
 
@@ -97,10 +109,10 @@ public partial class MainForm : Form
 
     private void textBox_KeyDown(object sender, KeyEventArgs e)
     {
-
         if (e.KeyCode == Keys.Enter)
         {
             e.SuppressKeyPress = true;
+
             try
             {
                 Clipboard.SetText(textBox.Text);
@@ -117,7 +129,6 @@ public partial class MainForm : Form
             Close();
         }
     }
-
 
     enum StatusText
     {
