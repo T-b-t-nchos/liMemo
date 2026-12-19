@@ -1,4 +1,6 @@
 ﻿using liMemo.Models;
+using liMemo.Native;
+using System.Runtime.InteropServices;
 
 namespace liMemo.Forms;
 
@@ -73,7 +75,7 @@ public partial class SettingsForm : Form
             {
                 string primaryLabel = screen.Primary ? " (Primary)" : string.Empty;
 
-                string resolution = $"{screen.Bounds.Width} × {screen.Bounds.Height}";
+                string resolution = GetDisplayResolution(screen.DeviceName);
 
                 return new DisplayOption(
                     screen.DeviceName,
@@ -97,6 +99,24 @@ public partial class SettingsForm : Form
         selectedDisplay ??= options.FirstOrDefault(option => option.IsPrimary);
 
         displayComboBox.SelectedItem = selectedDisplay;
+    }
+
+    private static string GetDisplayResolution(string deviceName)
+    {
+        NativeMethods.DEVMODE devMode = new()
+        {
+            dmSize = (ushort)Marshal.SizeOf<NativeMethods.DEVMODE>()
+        };
+
+        bool success = NativeMethods.EnumDisplaySettings(
+            deviceName,
+            NativeMethods.ENUM_CURRENT_SETTINGS,
+            ref devMode
+        );
+
+        return success
+            ? $"{devMode.dmPelsWidth} × {devMode.dmPelsHeight}"
+            : "Unknown";
     }
 
     private void fontButton_Click(object? sender, EventArgs e)
