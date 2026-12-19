@@ -1,4 +1,5 @@
-﻿using liMemo.Models;
+﻿using System.Runtime.InteropServices;
+using liMemo.Models;
 using liMemo.Native;
 using liMemo.Services;
 
@@ -104,12 +105,14 @@ public partial class MainForm : Form
     {
         uint color = (uint)ColorTranslator.ToWin32(BackColor);
 
-        NativeMethods.DwmSetWindowAttribute(
+        int result = NativeMethods.DwmSetWindowAttribute(
             Handle,
             NativeMethods.DWMWA_CAPTION_COLOR,
             ref color,
             sizeof(uint)
         );
+
+        Marshal.ThrowExceptionForHR(result);
     }
 
     // Position the form based on the configured start position
