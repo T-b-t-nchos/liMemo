@@ -7,7 +7,7 @@ on:
 
 env:
   PROJECT_NAME: liMemo
-  TARGET_FRAMEWORK: net10.0-windows
+  TARGET_FRAMEWORK: net10.0-windows10.0.22000.0
   PUBLISH_TRIMMED: false
 
 jobs:
