@@ -1,3 +1,5 @@
+using liMemo.Models.Settings;
+
 namespace liMemo.Models;
 
 internal class AppSettings

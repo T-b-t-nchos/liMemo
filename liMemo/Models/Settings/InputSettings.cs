@@ -1,4 +1,4 @@
-namespace liMemo.Models;
+namespace liMemo.Models.Settings;
 
 internal class InputSettings
 {
