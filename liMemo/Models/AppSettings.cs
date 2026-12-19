@@ -13,6 +13,8 @@ internal class AppSettings
     public int MarginX { get; set; } = 16;
     public int MarginY { get; set; } = 16;
 
+    public int DefaultWidth { get; set; } = 535;
+
     public bool HideTitleBar { get; set; } = false;
 
     public WindowPosition StartPosition { get; set; } = WindowPosition.BottomLeft;
@@ -31,6 +33,7 @@ internal class AppSettings
 
         Validate(MarginX, 0, int.MaxValue, nameof(MarginX));
         Validate(MarginY, 0, int.MaxValue, nameof(MarginY));
+        Validate(DefaultWidth, 400, 8000, nameof(DefaultWidth));
 
         Validate(StartPosition, nameof(StartPosition));
 

@@ -18,8 +18,6 @@ public partial class MainForm : Form
 
         _settings = settings;
 
-        AutoScaleMode = AutoScaleMode.Dpi;
-
         if (_settings.HideTitleBar)
         {
             ControlBox = !_settings.HideTitleBar;
