@@ -123,7 +123,9 @@ public partial class MainForm : Form
         int marginX = (int)Math.Ceiling(_settings.MarginX * dpiScale);
         int marginY = (int)Math.Ceiling(_settings.MarginY * dpiScale);
 
-        Rectangle workingArea = Screen.FromControl(this).WorkingArea;
+        Screen targetScreen = Screen.AllScreens.FirstOrDefault(screen => string.Equals(screen.DeviceName, _settings.DisplayDeviceName, StringComparison.OrdinalIgnoreCase)) ?? Screen.PrimaryScreen ?? Screen.FromControl(this);
+
+        Rectangle workingArea = targetScreen.WorkingArea;
 
         int x = _settings.StartPosition switch
         {

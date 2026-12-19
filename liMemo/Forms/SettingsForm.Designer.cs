@@ -42,6 +42,8 @@
             hideTitleBarCheckBox = new CheckBox();
             startPositionLabel = new Label();
             startPositionComboBox = new ComboBox();
+            displayLabel = new Label();
+            displayComboBox = new ComboBox();
             behaviorGroupBox = new GroupBox();
             behaviorTable = new TableLayoutPanel();
             messageDisplayLabel = new Label();
@@ -84,7 +86,7 @@
             rootLayout.RowCount = 2;
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            rootLayout.Size = new Size(560, 560);
+            rootLayout.Size = new Size(560, 588);
             rootLayout.TabIndex = 0;
             // 
             // contentLayout
@@ -101,9 +103,9 @@
             contentLayout.Padding = new Padding(6);
             contentLayout.RowCount = 3;
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 205F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 233F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            contentLayout.Size = new Size(560, 504);
+            contentLayout.Size = new Size(560, 532);
             contentLayout.TabIndex = 0;
             // 
             // appearanceGroupBox
@@ -235,7 +237,7 @@
             layoutGroupBox.Margin = new Padding(2, 2, 2, 4);
             layoutGroupBox.Name = "layoutGroupBox";
             layoutGroupBox.Padding = new Padding(8);
-            layoutGroupBox.Size = new Size(544, 199);
+            layoutGroupBox.Size = new Size(544, 227);
             layoutGroupBox.TabIndex = 1;
             layoutGroupBox.TabStop = false;
             layoutGroupBox.Text = "Layout";
@@ -255,17 +257,20 @@
             layoutTable.Controls.Add(hideTitleBarCheckBox, 1, 3);
             layoutTable.Controls.Add(startPositionLabel, 0, 4);
             layoutTable.Controls.Add(startPositionComboBox, 1, 4);
+            layoutTable.Controls.Add(displayLabel, 0, 5);
+            layoutTable.Controls.Add(displayComboBox, 1, 5);
             layoutTable.Dock = DockStyle.Fill;
             layoutTable.Location = new Point(8, 24);
             layoutTable.Margin = new Padding(0);
             layoutTable.Name = "layoutTable";
-            layoutTable.RowCount = 5;
+            layoutTable.RowCount = 6;
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
-            layoutTable.Size = new Size(528, 167);
+            layoutTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+            layoutTable.Size = new Size(528, 195);
             layoutTable.TabIndex = 0;
             // 
             // marginXLabel
@@ -356,7 +361,7 @@
             startPositionLabel.Dock = DockStyle.Fill;
             startPositionLabel.Location = new Point(3, 112);
             startPositionLabel.Name = "startPositionLabel";
-            startPositionLabel.Size = new Size(124, 55);
+            startPositionLabel.Size = new Size(124, 28);
             startPositionLabel.TabIndex = 8;
             startPositionLabel.Text = "Start position";
             startPositionLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -371,11 +376,31 @@
             startPositionComboBox.TabIndex = 9;
             startPositionComboBox.SelectedIndexChanged += SettingControl_ValueChanged;
             // 
+            // displayLabel
+            // 
+            displayLabel.Dock = DockStyle.Fill;
+            displayLabel.Location = new Point(3, 140);
+            displayLabel.Name = "displayLabel";
+            displayLabel.Size = new Size(124, 55);
+            displayLabel.TabIndex = 10;
+            displayLabel.Text = "Display";
+            displayLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // displayComboBox
+            // 
+            displayComboBox.Dock = DockStyle.Fill;
+            displayComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            displayComboBox.Location = new Point(133, 143);
+            displayComboBox.Name = "displayComboBox";
+            displayComboBox.Size = new Size(392, 23);
+            displayComboBox.TabIndex = 11;
+            displayComboBox.SelectedIndexChanged += SettingControl_ValueChanged;
+            // 
             // behaviorGroupBox
             // 
             behaviorGroupBox.Controls.Add(behaviorTable);
             behaviorGroupBox.Dock = DockStyle.Fill;
-            behaviorGroupBox.Location = new Point(8, 383);
+            behaviorGroupBox.Location = new Point(8, 411);
             behaviorGroupBox.Margin = new Padding(2);
             behaviorGroupBox.Name = "behaviorGroupBox";
             behaviorGroupBox.Padding = new Padding(8);
@@ -486,7 +511,7 @@
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Dock = DockStyle.Fill;
             buttonPanel.FlowDirection = FlowDirection.RightToLeft;
-            buttonPanel.Location = new Point(0, 504);
+            buttonPanel.Location = new Point(0, 532);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.Padding = new Padding(8, 10, 8, 8);
@@ -532,7 +557,7 @@
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
             CancelButton = cancelButton;
-            ClientSize = new Size(560, 560);
+            ClientSize = new Size(560, 588);
             Controls.Add(rootLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -589,6 +614,8 @@
         private CheckBox hideTitleBarCheckBox;
         private Label startPositionLabel;
         private ComboBox startPositionComboBox;
+        private Label displayLabel;
+        private ComboBox displayComboBox;
 
         private GroupBox behaviorGroupBox;
         private TableLayoutPanel behaviorTable;

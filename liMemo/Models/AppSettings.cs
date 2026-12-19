@@ -20,6 +20,8 @@ internal partial class AppSettings
 
     public WindowPosition StartPosition { get; set; } = WindowPosition.BottomLeft;
 
+    public string DisplayDeviceName { get; set; } = string.Empty;
+
     public MessageDisplayMode MessageDisplayMode { get; set; } = MessageDisplayMode.WindowsNotification;
 
     public MultilinePasteMode MultilinePasteMode { get; set; } = MultilinePasteMode.ReplaceLineBreaksWithSpaces;

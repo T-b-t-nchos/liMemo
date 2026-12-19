@@ -119,6 +119,22 @@ internal sealed partial class AppContext : ApplicationContext
         }
 
         _settingsForm.SettingsApplied += (_, _) =>
+        {
+            try
+            {
+                _settingsService.Save(_settings);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Failed to save settings.\n{ex.Message}",
+                    "liMemo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        };
+
         _settingsForm.Activate();
     }
 

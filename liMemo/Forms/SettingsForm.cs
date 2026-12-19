@@ -9,6 +9,16 @@ public partial class SettingsForm : Form
     private readonly AppSettings _settings;
     private readonly AppSettings _appliedSettings = new();
 
+    private sealed record DisplayOption(string DeviceName, string DisplayName, bool IsPrimary)
+    {
+        public override string ToString()
+        {
+            return DisplayName;
+        }
+
+        public string Value => IsPrimary ? string.Empty : DeviceName;
+    }
+
     internal SettingsForm(AppSettings settings)
     {
         InitializeComponent();
@@ -38,6 +48,8 @@ public partial class SettingsForm : Form
         startPositionComboBox.DataSource = Enum.GetValues<WindowPosition>();
         startPositionComboBox.SelectedItem = _settings.StartPosition;
 
+        InitializeDisplaySelector();
+
         // Behavior
         messageDialogCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.Dialog);
         messageNotificationCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.WindowsNotification);
@@ -47,6 +59,44 @@ public partial class SettingsForm : Form
         multilinePasteModeComboBox.SelectedItem = _settings.MultilinePasteMode;
 
         _appliedSettings.CopyFrom(_settings);
+    }
+
+    private void InitializeDisplaySelector()
+    {
+        Screen[] screens = Screen.AllScreens
+            .OrderByDescending(screen => screen.Primary)
+            .ThenBy(screen => screen.DeviceName)
+            .ToArray();
+
+        DisplayOption[] options = screens
+            .Select((screen, index) =>
+            {
+                string primaryLabel = screen.Primary ? " (Primary)" : string.Empty;
+
+                string resolution = $"{screen.Bounds.Width} × {screen.Bounds.Height}";
+
+                return new DisplayOption(
+                    screen.DeviceName,
+                    $"Display {index + 1}{primaryLabel} — {resolution}",
+                    screen.Primary
+                );
+            })
+            .ToArray();
+
+        displayComboBox.DataSource = options;
+
+        DisplayOption? selectedDisplay = options.FirstOrDefault(
+            option => string.Equals(
+                option.DeviceName,
+                _settings.DisplayDeviceName,
+                StringComparison.OrdinalIgnoreCase
+            )
+        );
+
+        // An empty setting means the primary display.
+        selectedDisplay ??= options.FirstOrDefault(option => option.IsPrimary);
+
+        displayComboBox.SelectedItem = selectedDisplay;
     }
 
     private void fontButton_Click(object? sender, EventArgs e)
@@ -162,6 +212,11 @@ public partial class SettingsForm : Form
 
             updatedSettings.StartPosition = (WindowPosition)startPositionComboBox.SelectedItem!;
 
+            if (displayComboBox.SelectedItem is DisplayOption selectedDisplay)
+            {
+                updatedSettings.DisplayDeviceName = selectedDisplay.Value;
+            }
+
             // Behavior
             MessageDisplayMode displayMode = MessageDisplayMode.None;
 
@@ -229,6 +284,11 @@ public partial class SettingsForm : Form
             currentSettings.StartPosition = position;
         }
 
+        if (displayComboBox.SelectedItem is DisplayOption selectedDisplay)
+        {
+            currentSettings.DisplayDeviceName = selectedDisplay.Value;
+        }
+
         // Behavior
         MessageDisplayMode displayMode = MessageDisplayMode.None;
 
@@ -269,6 +329,7 @@ public partial class SettingsForm : Form
             left.DefaultWidth == right.DefaultWidth &&
             left.HideTitleBar == right.HideTitleBar &&
             left.StartPosition == right.StartPosition &&
+            left.DisplayDeviceName == right.DisplayDeviceName &&
             left.MessageDisplayMode == right.MessageDisplayMode &&
             left.MultilinePasteMode == right.MultilinePasteMode;
     }
