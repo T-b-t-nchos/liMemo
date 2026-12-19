@@ -63,7 +63,7 @@ internal sealed class SettingsService
         File.Move(temporaryPath, _settingsPath, true);
     }
 
-    public void Export(AppSettings settings, string path)
+    public static void Export(AppSettings settings, string path)
     {
         settings.Validate();
 
@@ -72,7 +72,7 @@ internal sealed class SettingsService
         File.WriteAllText(path, json);
     }
 
-    public AppSettings Import(string path)
+    public static AppSettings Import(string path)
     {
         string json = File.ReadAllText(path);
 

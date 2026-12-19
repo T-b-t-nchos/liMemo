@@ -170,7 +170,7 @@ public partial class MainForm : Form
         MessageService.Show(_settings, message, status, this, title => Text = title);
     }
 
-    private void textBox_KeyDown(object sender, KeyEventArgs e)
+    private void TextBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.KeyCode == Keys.Enter)
         {

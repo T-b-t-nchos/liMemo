@@ -41,7 +41,7 @@
             textBox.Name = "textBox";
             textBox.Size = new Size(507, 20);
             textBox.TabIndex = 0;
-            textBox.KeyDown += textBox_KeyDown;
+            textBox.KeyDown += TextBox_KeyDown;
             // 
             // MainForm
             // 
