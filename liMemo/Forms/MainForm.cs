@@ -19,9 +19,9 @@ public partial class MainForm : Form
 
         AutoScaleMode = AutoScaleMode.Dpi;
 
-        if (_settings.hideTitleBar)
+        if (_settings.HideTitleBar)
         {
-            ControlBox = !_settings.hideTitleBar;
+            ControlBox = !_settings.HideTitleBar;
             Text = string.Empty;
         }
     }
@@ -132,7 +132,7 @@ public partial class MainForm : Form
 
     private void ShowMessage(string message, StatusText status)
     {
-        if (!_settings.hideTitleBar)
+        if (!_settings.HideTitleBar)
         {
             string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             Text = DefaultTitle + $" - {status}: {message} ({nowTime})";
