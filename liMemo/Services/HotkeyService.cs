@@ -3,7 +3,7 @@ using liMemo.Native;
 
 namespace liMemo.Services;
 
-internal sealed class HotkeyService : IDisposable
+internal sealed partial class HotkeyService : IDisposable
 {
     private const int HotkeyId = 1;
 
@@ -116,7 +116,7 @@ internal sealed class HotkeyService : IDisposable
         _window.Dispose();
     }
 
-    private sealed class HotkeyWindow : NativeWindow, IDisposable
+    private sealed partial class HotkeyWindow : NativeWindow, IDisposable
     {
         public event Action? HotkeyPressed;
 
