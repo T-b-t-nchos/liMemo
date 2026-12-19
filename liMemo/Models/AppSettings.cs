@@ -11,6 +11,8 @@ internal class AppSettings
     public int MarginX { get; set; } = 16;
     public int MarginY { get; set; } = 16;
 
+    public bool hideTitleBar { get; set; } = false;
+
     public void Validate()
     {
         Validate(FontFamily, nameof(FontFamily));
@@ -21,6 +23,8 @@ internal class AppSettings
 
         Validate(MarginX, 0, int.MaxValue, nameof(MarginX));
         Validate(MarginY, 0, int.MaxValue, nameof(MarginY));
+
+        // Validate(hideTitleBar, nameof(hideTitleBar));
     }
 
     public void CopyFrom(AppSettings source)
@@ -33,6 +37,8 @@ internal class AppSettings
 
         MarginX = source.MarginX;
         MarginY = source.MarginY;
+
+        hideTitleBar = source.hideTitleBar;
     }
 
     private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)

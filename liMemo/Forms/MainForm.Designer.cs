@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            textBox = new Controls.CustomTextBox();
+            textBox = new liMemo.Controls.CustomTextBox();
             SuspendLayout();
             // 
             // textBox
@@ -36,23 +36,23 @@
             textBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             textBox.BorderStyle = BorderStyle.None;
             textBox.Font = new Font("Yu Gothic UI", 11F);
-            textBox.Location = new Point(10, 6);
+            textBox.Location = new Point(7, 4);
+            textBox.Margin = new Padding(2, 2, 2, 2);
             textBox.Name = "textBox";
-            textBox.Size = new Size(760, 30);
+            textBox.Size = new Size(507, 20);
             textBox.TabIndex = 0;
             textBox.KeyDown += textBox_KeyDown;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(144F, 144F);
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
-            ClientSize = new Size(778, 44);
+            ClientSize = new Size(519, 41);
             Controls.Add(textBox);
+            Margin = new Padding(2, 2, 2, 2);
             MaximizeBox = false;
-            MaximumSize = new Size(8000, 100);
             MinimizeBox = false;
-            MinimumSize = new Size(400, 100);
             Name = "MainForm";
             ShowIcon = false;
             Text = "liMemo";

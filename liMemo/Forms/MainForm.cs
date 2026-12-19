@@ -18,6 +18,12 @@ public partial class MainForm : Form
         _settings = settings;
 
         AutoScaleMode = AutoScaleMode.Dpi;
+
+        if (_settings.hideTitleBar)
+        {
+            ControlBox = !_settings.hideTitleBar;
+            Text = string.Empty;
+        }
     }
 
     protected override void OnHandleCreated(EventArgs e)
@@ -34,8 +40,14 @@ public partial class MainForm : Form
             _settings.FontSize
         );
 
-        UpdateWindowSize();
         UpdateTitleBarColor();
+    }
+
+    protected override void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+
+        UpdateWindowSize();
         UpdateWindowPosition();
     }
 
@@ -75,7 +87,10 @@ public partial class MainForm : Form
         );
 
         int windowHeight = textHeight + verticalPadding * 2;
-        int formHeight = windowHeight + (Height - ClientSize.Height);
+
+        int nonClientHeight = Height - ClientSize.Height;
+
+        int formHeight = windowHeight + nonClientHeight;
 
         // Lock the window height while allowing horizontal resizing
         MinimumSize = new Size(400, formHeight);
