@@ -1,6 +1,7 @@
 using liMemo.Models;
 using liMemo.Native;
 using liMemo.Services;
+using Microsoft.Win32;
 using System.Runtime.InteropServices;
 
 namespace liMemo.Forms;
@@ -8,6 +9,9 @@ namespace liMemo.Forms;
 public partial class SettingsForm : Form
 {
     public event EventHandler? SettingsApplied;
+
+    private const string StartupRegistryPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    private const string StartupRegistryValueName = "liMemo";
 
     private readonly AppSettings _settings;
     private readonly AppSettings _appliedSettings = new();
@@ -34,6 +38,7 @@ public partial class SettingsForm : Form
         _hotkeyService = hotkeyService;
 
         InitializeSettings();
+        UpdateStartupStatus();
         UpdateApplyButtonState();
 
         ThemeService.Apply(this, _settings.Theme);
@@ -74,6 +79,10 @@ public partial class SettingsForm : Form
         _hotkeyKey = _settings.HotkeyKey;
         _hotkeyModifiers = _settings.HotkeyModifiers;
         UpdateHotkeyText();
+
+        // Startup
+        startupEnabledCheckBox.Checked = _settings.StartupEnabled;
+        startupPathTextBox.Text = _settings.StartupExecutablePath;
 
         _appliedSettings.CopyFrom(_settings);
     }
@@ -283,6 +292,160 @@ public partial class SettingsForm : Form
         return string.Join(" + ", parts);
     }
 
+    private void startupEnabledCheckBox_CheckedChanged(object? sender, EventArgs e)
+    {
+        startupPathTextBox.Enabled = startupEnabledCheckBox.Checked;
+        startupBrowseButton.Enabled = startupEnabledCheckBox.Checked;
+
+        UpdateStartupStatus();
+        UpdateApplyButtonState();
+    }
+
+    private void startupPathTextBox_TextChanged(object? sender, EventArgs e)
+    {
+        UpdateStartupStatus();
+        UpdateApplyButtonState();
+    }
+
+    private void startupBrowseButton_Click(object? sender, EventArgs e)
+    {
+        using OpenFileDialog dialog = new()
+        {
+            Title = "Select executable",
+            Filter = "Executable files (*.exe)|*.exe|All files (*.*)|*.*",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+
+        if (File.Exists(startupPathTextBox.Text))
+        {
+            dialog.InitialDirectory = Path.GetDirectoryName(startupPathTextBox.Text);
+            dialog.FileName = Path.GetFileName(startupPathTextBox.Text);
+        }
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        startupPathTextBox.Text = dialog.FileName;
+    }
+
+    private void UpdateStartupStatus()
+    {
+        bool enabled = startupEnabledCheckBox.Checked;
+        string configuredPath = startupPathTextBox.Text.Trim();
+
+        if (!enabled)
+        {
+            startupStatusLabel.Text = "NO";
+            startupStatusLabel.ForeColor = SystemColors.GrayText;
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(configuredPath) || !File.Exists(configuredPath))
+        {
+            startupStatusLabel.Text = "WARN: Invalid executable path";
+            startupStatusLabel.ForeColor = Color.DarkOrange;
+            return;
+        }
+
+        string currentExecutablePath = Application.ExecutablePath;
+
+        if (!PathsEqual(configuredPath, currentExecutablePath))
+        {
+            startupStatusLabel.Text = "WARN: Path differs from current executable";
+            startupStatusLabel.ForeColor = Color.DarkOrange;
+            return;
+        }
+
+        string? registeredPath = GetRegisteredStartupPath();
+
+        if (registeredPath is null)
+        {
+            startupStatusLabel.Text = "NO";
+            startupStatusLabel.ForeColor = SystemColors.GrayText;
+            return;
+        }
+
+        if (PathsEqual(registeredPath, configuredPath))
+        {
+            startupStatusLabel.Text = "OK";
+            startupStatusLabel.ForeColor = Color.ForestGreen;
+            return;
+        }
+
+        startupStatusLabel.Text = "WARN: Registry path differs";
+        startupStatusLabel.ForeColor = Color.DarkOrange;
+    }
+
+    private static string? GetRegisteredStartupPath()
+    {
+        using RegistryKey? key = Registry.CurrentUser.OpenSubKey(StartupRegistryPath);
+
+        string? command = key?.GetValue(StartupRegistryValueName) as string;
+
+        if (string.IsNullOrWhiteSpace(command))
+        {
+            return null;
+        }
+
+        command = Environment.ExpandEnvironmentVariables(command.Trim());
+
+        if (command.StartsWith('"'))
+        {
+            int closingQuoteIndex = command.IndexOf('"', 1);
+
+            if (closingQuoteIndex > 1)
+            {
+                return command[1..closingQuoteIndex];
+            }
+        }
+
+        int argumentSeparatorIndex = command.IndexOf(' ');
+
+        return argumentSeparatorIndex >= 0
+            ? command[..argumentSeparatorIndex]
+            : command;
+    }
+
+    private static bool PathsEqual(string left, string right)
+    {
+        try
+        {
+            return string.Equals(
+                Path.GetFullPath(left.Trim().Trim('"')),
+                Path.GetFullPath(right.Trim().Trim('"')),
+                StringComparison.OrdinalIgnoreCase
+            );
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static void ApplyStartupSettings(AppSettings settings)
+    {
+        using RegistryKey key = Registry.CurrentUser.CreateSubKey(StartupRegistryPath)
+            ?? throw new InvalidOperationException("Unable to access the startup registry key.");
+
+        if (!settings.StartupEnabled)
+        {
+            key.DeleteValue(StartupRegistryValueName, false);
+            return;
+        }
+
+        string executablePath = Path.GetFullPath(settings.StartupExecutablePath);
+
+        if (!File.Exists(executablePath))
+        {
+            throw new FileNotFoundException("The startup executable does not exist.", executablePath);
+        }
+
+        key.SetValue(StartupRegistryValueName, $"\"{executablePath}\"", RegistryValueKind.String);
+    }
+
     private void SettingControl_ValueChanged(object? sender, EventArgs e)
     {
         UpdateApplyButtonState();
@@ -357,20 +520,34 @@ public partial class SettingsForm : Form
             }
 
             updatedSettings.MessageDisplayMode = displayMode;
-            updatedSettings.MultilinePasteMode =
-                (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
+            updatedSettings.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
 
             // Hotkey
             updatedSettings.HotkeyKey = _hotkeyKey;
             updatedSettings.HotkeyModifiers = _hotkeyModifiers;
 
+            // Startup
+            updatedSettings.StartupEnabled = startupEnabledCheckBox.Checked;
+            updatedSettings.StartupExecutablePath = startupPathTextBox.Text.Trim();
+
             updatedSettings.Validate();
 
+            if (updatedSettings.StartupEnabled &&
+                !File.Exists(updatedSettings.StartupExecutablePath))
+            {
+                MessageBox.Show(
+                    this,
+                    "The specified startup executable does not exist.",
+                    "Invalid startup path",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return false;
+            }
+
             // Register the new shortcut before applying the settings.
-            if (!_hotkeyService.Register(
-                updatedSettings.HotkeyKey,
-                updatedSettings.HotkeyModifiers
-            ))
+            if (!_hotkeyService.Register(updatedSettings.HotkeyKey, updatedSettings.HotkeyModifiers))
             {
                 MessageBox.Show(
                     this,
@@ -384,6 +561,8 @@ public partial class SettingsForm : Form
                 return false;
             }
 
+            ApplyStartupSettings(updatedSettings);
+
             _settings.CopyFrom(updatedSettings);
             _appliedSettings.CopyFrom(updatedSettings);
 
@@ -391,6 +570,7 @@ public partial class SettingsForm : Form
 
             SettingsApplied?.Invoke(this, EventArgs.Empty);
 
+            UpdateStartupStatus();
             UpdateApplyButtonState();
 
             return true;
@@ -472,7 +652,31 @@ public partial class SettingsForm : Form
         currentSettings.HotkeyKey = _hotkeyKey;
         currentSettings.HotkeyModifiers = _hotkeyModifiers;
 
-        applyButton.Enabled = !SettingsAreEqual(currentSettings, _appliedSettings);
+        // Startup
+        currentSettings.StartupEnabled = startupEnabledCheckBox.Checked;
+        currentSettings.StartupExecutablePath = startupPathTextBox.Text.Trim();
+
+        bool settingsChanged = !SettingsAreEqual(currentSettings, _appliedSettings);
+        bool startupRegistrationOutOfSync = IsStartupRegistrationOutOfSync(currentSettings);
+
+        applyButton.Enabled = settingsChanged || startupRegistrationOutOfSync;
+    }
+
+    private static bool IsStartupRegistrationOutOfSync(AppSettings settings)
+    {
+        string? registeredPath = GetRegisteredStartupPath();
+
+        if (!settings.StartupEnabled)
+        {
+            return registeredPath is not null;
+        }
+
+        if (string.IsNullOrWhiteSpace(settings.StartupExecutablePath))
+        {
+            return registeredPath is not null;
+        }
+
+        return registeredPath is null || !PathsEqual(registeredPath, settings.StartupExecutablePath);
     }
 
     private static bool SettingsAreEqual(AppSettings left, AppSettings right)
@@ -492,7 +696,9 @@ public partial class SettingsForm : Form
             left.MessageDisplayMode == right.MessageDisplayMode &&
             left.MultilinePasteMode == right.MultilinePasteMode &&
             left.HotkeyKey == right.HotkeyKey &&
-            left.HotkeyModifiers == right.HotkeyModifiers;
+            left.HotkeyModifiers == right.HotkeyModifiers &&
+            left.StartupEnabled == right.StartupEnabled &&
+            left.StartupExecutablePath == right.StartupExecutablePath;
     }
 
     private static string ToHex(Color color)

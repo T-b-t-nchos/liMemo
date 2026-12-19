@@ -1,4 +1,4 @@
-﻿namespace liMemo.Forms
+namespace liMemo.Forms
 {
     partial class SettingsForm
     {
@@ -57,6 +57,13 @@
             multilinePasteModeComboBox = new ComboBox();
             hotkeyLabel = new Label();
             hotkeyTextBox = new TextBox();
+            startupGroupBox = new GroupBox();
+            startupTable = new TableLayoutPanel();
+            startupEnabledCheckBox = new CheckBox();
+            startupPathLabel = new Label();
+            startupPathTextBox = new TextBox();
+            startupBrowseButton = new Button();
+            startupStatusLabel = new Label();
             buttonPanel = new FlowLayoutPanel();
             cancelButton = new Button();
             applyButton = new Button();
@@ -74,6 +81,8 @@
             behaviorGroupBox.SuspendLayout();
             behaviorTable.SuspendLayout();
             messagePanel.SuspendLayout();
+            startupGroupBox.SuspendLayout();
+            startupTable.SuspendLayout();
             buttonPanel.SuspendLayout();
             SuspendLayout();
             // 
@@ -90,7 +99,7 @@
             rootLayout.RowCount = 2;
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            rootLayout.Size = new Size(560, 584);
+            rootLayout.Size = new Size(560, 720);
             rootLayout.TabIndex = 0;
             // 
             // contentLayout
@@ -100,16 +109,18 @@
             contentLayout.Controls.Add(appearanceGroupBox, 0, 0);
             contentLayout.Controls.Add(layoutGroupBox, 0, 1);
             contentLayout.Controls.Add(behaviorGroupBox, 0, 2);
+            contentLayout.Controls.Add(startupGroupBox, 0, 3);
             contentLayout.Dock = DockStyle.Fill;
             contentLayout.Location = new Point(0, 0);
             contentLayout.Margin = new Padding(0);
             contentLayout.Name = "contentLayout";
             contentLayout.Padding = new Padding(6);
-            contentLayout.RowCount = 3;
+            contentLayout.RowCount = 4;
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 178F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 132F));
-            contentLayout.Size = new Size(560, 528);
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 136F));
+            contentLayout.Size = new Size(560, 664);
             contentLayout.TabIndex = 0;
             // 
             // appearanceGroupBox
@@ -556,6 +567,95 @@
             hotkeyTextBox.Enter += hotkeyTextBox_Enter;
             hotkeyTextBox.KeyDown += hotkeyTextBox_KeyDown;
             // 
+            // startupGroupBox
+            // 
+            startupGroupBox.Controls.Add(startupTable);
+            startupGroupBox.Dock = DockStyle.Fill;
+            startupGroupBox.Location = new Point(8, 524);
+            startupGroupBox.Margin = new Padding(2);
+            startupGroupBox.Name = "startupGroupBox";
+            startupGroupBox.Padding = new Padding(8);
+            startupGroupBox.Size = new Size(544, 132);
+            startupGroupBox.TabIndex = 3;
+            startupGroupBox.TabStop = false;
+            startupGroupBox.Text = "Startup";
+            // 
+            // startupTable
+            // 
+            startupTable.ColumnCount = 3;
+            startupTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
+            startupTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            startupTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 84F));
+            startupTable.Controls.Add(startupEnabledCheckBox, 0, 0);
+            startupTable.Controls.Add(startupPathLabel, 0, 1);
+            startupTable.Controls.Add(startupPathTextBox, 1, 1);
+            startupTable.Controls.Add(startupBrowseButton, 2, 1);
+            startupTable.Controls.Add(startupStatusLabel, 0, 2);
+            startupTable.Dock = DockStyle.Fill;
+            startupTable.Location = new Point(8, 24);
+            startupTable.Margin = new Padding(0);
+            startupTable.Name = "startupTable";
+            startupTable.RowCount = 3;
+            startupTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+            startupTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+            startupTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+            startupTable.Size = new Size(528, 100);
+            startupTable.TabIndex = 0;
+            // 
+            // startupEnabledCheckBox
+            // 
+            startupEnabledCheckBox.Anchor = AnchorStyles.Left;
+            startupEnabledCheckBox.AutoSize = true;
+            startupTable.SetColumnSpan(startupEnabledCheckBox, 2);
+            startupEnabledCheckBox.Location = new Point(3, 4);
+            startupEnabledCheckBox.Name = "startupEnabledCheckBox";
+            startupEnabledCheckBox.Size = new Size(101, 19);
+            startupEnabledCheckBox.TabIndex = 0;
+            startupEnabledCheckBox.Text = "Enable startup";
+            startupEnabledCheckBox.CheckedChanged += startupEnabledCheckBox_CheckedChanged;
+            // 
+            // startupPathLabel
+            // 
+            startupPathLabel.Dock = DockStyle.Fill;
+            startupPathLabel.Location = new Point(3, 28);
+            startupPathLabel.Name = "startupPathLabel";
+            startupPathLabel.Size = new Size(124, 28);
+            startupPathLabel.TabIndex = 1;
+            startupPathLabel.Text = "Executable path";
+            startupPathLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // startupPathTextBox
+            // 
+            startupPathTextBox.Dock = DockStyle.Fill;
+            startupPathTextBox.Location = new Point(133, 31);
+            startupPathTextBox.Name = "startupPathTextBox";
+            startupPathTextBox.Size = new Size(308, 23);
+            startupPathTextBox.TabIndex = 2;
+            startupPathTextBox.TextChanged += startupPathTextBox_TextChanged;
+            // 
+            // startupBrowseButton
+            // 
+            startupBrowseButton.Dock = DockStyle.Fill;
+            startupBrowseButton.Location = new Point(447, 31);
+            startupBrowseButton.Name = "startupBrowseButton";
+            startupBrowseButton.Size = new Size(78, 22);
+            startupBrowseButton.TabIndex = 3;
+            startupBrowseButton.Text = "Browse...";
+            startupBrowseButton.UseVisualStyleBackColor = true;
+            startupBrowseButton.Click += startupBrowseButton_Click;
+            // 
+            // startupStatusLabel
+            // 
+            startupStatusLabel.AutoEllipsis = true;
+            startupTable.SetColumnSpan(startupStatusLabel, 3);
+            startupStatusLabel.Dock = DockStyle.Fill;
+            startupStatusLabel.Location = new Point(3, 56);
+            startupStatusLabel.Name = "startupStatusLabel";
+            startupStatusLabel.Size = new Size(522, 44);
+            startupStatusLabel.TabIndex = 4;
+            startupStatusLabel.Text = "Status: Not registered";
+            startupStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // buttonPanel
             // 
             buttonPanel.Controls.Add(cancelButton);
@@ -563,7 +663,7 @@
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Dock = DockStyle.Fill;
             buttonPanel.FlowDirection = FlowDirection.RightToLeft;
-            buttonPanel.Location = new Point(0, 528);
+            buttonPanel.Location = new Point(0, 664);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.Padding = new Padding(8, 10, 0, 8);
@@ -609,7 +709,7 @@
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
             CancelButton = cancelButton;
-            ClientSize = new Size(560, 584);
+            ClientSize = new Size(560, 720);
             Controls.Add(rootLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -633,6 +733,9 @@
             behaviorTable.PerformLayout();
             messagePanel.ResumeLayout(false);
             messagePanel.PerformLayout();
+            startupGroupBox.ResumeLayout(false);
+            startupTable.ResumeLayout(false);
+            startupTable.PerformLayout();
             buttonPanel.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -685,6 +788,13 @@
         private ComboBox multilinePasteModeComboBox;
         private Label hotkeyLabel;
         private TextBox hotkeyTextBox;
+        private GroupBox startupGroupBox;
+        private TableLayoutPanel startupTable;
+        private CheckBox startupEnabledCheckBox;
+        private Label startupPathLabel;
+        private TextBox startupPathTextBox;
+        private Button startupBrowseButton;
+        private Label startupStatusLabel;
 
         private FlowLayoutPanel buttonPanel;
 
