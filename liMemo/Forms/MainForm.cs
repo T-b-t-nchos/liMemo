@@ -123,19 +123,19 @@ public partial class MainForm : Form
 
         int x = _settings.StartPosition switch
         {
-            AppSettings.Position.TopLeft or
-            AppSettings.Position.CenterLeft or
-            AppSettings.Position.BottomLeft
+            Models.WindowPosition.TopLeft or
+            Models.WindowPosition.CenterLeft or
+            Models.WindowPosition.BottomLeft
                 => workingArea.Left + marginX,
 
-            AppSettings.Position.TopCenter or
-            AppSettings.Position.CenterCenter or
-            AppSettings.Position.BottomCenter
+            Models.WindowPosition.TopCenter or
+            Models.WindowPosition.CenterCenter or
+            Models.WindowPosition.BottomCenter
                 => workingArea.Left + (workingArea.Width - Width) / 2,
 
-            AppSettings.Position.TopRight or
-            AppSettings.Position.CenterRight or
-            AppSettings.Position.BottomRight
+            Models.WindowPosition.TopRight or
+            Models.WindowPosition.CenterRight or
+            Models.WindowPosition.BottomRight
                 => workingArea.Right - Width - marginX,
 
             _ => workingArea.Left + marginX
@@ -143,19 +143,19 @@ public partial class MainForm : Form
 
         int y = _settings.StartPosition switch
         {
-            AppSettings.Position.TopLeft or
-            AppSettings.Position.TopCenter or
-            AppSettings.Position.TopRight
+            Models.WindowPosition.TopLeft or
+            Models.WindowPosition.TopCenter or
+            Models.WindowPosition.TopRight
                 => workingArea.Top + marginY,
 
-            AppSettings.Position.CenterLeft or
-            AppSettings.Position.CenterCenter or
-            AppSettings.Position.CenterRight
+            Models.WindowPosition.CenterLeft or
+            Models.WindowPosition.CenterCenter or
+            Models.WindowPosition.CenterRight
                 => workingArea.Top + (workingArea.Height - Height) / 2,
 
-            AppSettings.Position.BottomLeft or
-            AppSettings.Position.BottomCenter or
-            AppSettings.Position.BottomRight
+            Models.WindowPosition.BottomLeft or
+            Models.WindowPosition.BottomCenter or
+            Models.WindowPosition.BottomRight
                 => workingArea.Bottom - Height - marginY,
 
             _ => workingArea.Bottom - Height - marginY

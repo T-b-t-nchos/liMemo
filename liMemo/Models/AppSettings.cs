@@ -13,7 +13,7 @@ internal class AppSettings
 
     public bool HideTitleBar { get; set; } = false;
 
-    public Position StartPosition { get; set; } = Position.BottomLeft;
+    public WindowPosition StartPosition { get; set; } = WindowPosition.BottomLeft;
 
     public void Validate()
     {
@@ -101,20 +101,5 @@ internal class AppSettings
             value,
             @"^#[0-9A-Fa-f]{6}$"
         );
-    }
-
-    public enum Position
-    {
-        TopLeft,
-        TopCenter,
-        TopRight,
-
-        CenterLeft,
-        CenterCenter,
-        CenterRight,
-
-        BottomLeft,
-        BottomCenter,
-        BottomRight,
     }
 }
