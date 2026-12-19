@@ -1,4 +1,4 @@
-﻿using liMemo.Services;
+using liMemo.Services;
 
 namespace liMemo
 {

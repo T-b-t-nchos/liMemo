@@ -1,4 +1,4 @@
-﻿using liMemo.Forms;
+using liMemo.Forms;
 using liMemo.Models;
 using liMemo.Services;
 

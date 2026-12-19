@@ -1,4 +1,4 @@
-﻿namespace liMemo.Models;
+namespace liMemo.Models;
 
 internal enum MultilinePasteMode
 {

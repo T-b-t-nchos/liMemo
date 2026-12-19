@@ -1,4 +1,4 @@
-﻿using liMemo.Models;
+using liMemo.Models;
 using liMemo.Native;
 using liMemo.Services;
 using System.Runtime.InteropServices;

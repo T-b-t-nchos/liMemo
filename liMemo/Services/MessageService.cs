@@ -1,4 +1,4 @@
-﻿using liMemo.Models;
+using liMemo.Models;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
 using System.Diagnostics;

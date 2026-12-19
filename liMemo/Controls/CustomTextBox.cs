@@ -1,4 +1,4 @@
-﻿using liMemo.Models;
+using liMemo.Models;
 using System.ComponentModel;
 
 namespace liMemo.Controls;
