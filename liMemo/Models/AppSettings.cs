@@ -15,6 +15,8 @@ internal class AppSettings
 
     public WindowPosition StartPosition { get; set; } = WindowPosition.BottomLeft;
 
+    public MessageDisplayMode MessageDisplayMode { get; set; } = MessageDisplayMode.WindowsNotification;
+
     public void Validate()
     {
         Validate(FontFamily, nameof(FontFamily));
@@ -28,7 +30,7 @@ internal class AppSettings
 
         Validate(StartPosition, nameof(StartPosition));
 
-        // Validate(HideTitleBar, nameof(HideTitleBar));
+        Validate(MessageDisplayMode, nameof(MessageDisplayMode));
     }
 
     public void CopyFrom(AppSettings source)
@@ -45,6 +47,8 @@ internal class AppSettings
         HideTitleBar = source.HideTitleBar;
 
         StartPosition = source.StartPosition;
+
+        MessageDisplayMode = source.MessageDisplayMode;
     }
 
     private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)
@@ -87,7 +91,21 @@ internal class AppSettings
 
     private static void Validate<TEnum>(TEnum value, string propertyName) where TEnum : struct, Enum
     {
-        if (!Enum.IsDefined(value))
+        if (typeof(TEnum).IsDefined(typeof(FlagsAttribute), false))
+        {
+            ulong valueBits = Convert.ToUInt64(value);
+
+            ulong validBits = Enum.GetValues<TEnum>()
+                .Aggregate(0UL, (bits, item) => bits | Convert.ToUInt64(item));
+
+            if ((valueBits & ~validBits) != 0)
+            {
+                throw new InvalidDataException(
+                    $"{propertyName} is invalid."
+                );
+            }
+        }
+        else if (!Enum.IsDefined(value))
         {
             throw new InvalidDataException(
                 $"{propertyName} is invalid."

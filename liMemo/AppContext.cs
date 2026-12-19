@@ -36,7 +36,6 @@ internal sealed class AppContext : ApplicationContext
 
             _settings = new AppSettings();
         }
-        _settingsService.Save(_settings);
 
         _hotkeyService = new HotkeyService();
         _trayIconService = new TrayIconService();

@@ -1,5 +1,6 @@
 ﻿using liMemo.Models;
 using liMemo.Native;
+using liMemo.Services;
 
 namespace liMemo.Forms;
 
@@ -61,9 +62,7 @@ public partial class MainForm : Form
 
         int horizontalPadding = (int)Math.Ceiling(9 * dpiScale);
 
-        int verticalPadding = (int)Math.Ceiling(
-            fontSize * VerticalPaddingRatio * dpiScale
-        );
+        int verticalPadding = (int)Math.Ceiling(fontSize * VerticalPaddingRatio * dpiScale);
 
         int textHeight = TextRenderer.MeasureText(
             "abcdefghijklmnopqrstuvwxyz" +
@@ -164,13 +163,9 @@ public partial class MainForm : Form
         Location = new Point(x, y);
     }
 
-    private void ShowMessage(string message, StatusText status)
+    private void ShowMessage(string message, MessageStatus status)
     {
-        if (!_settings.HideTitleBar)
-        {
-            string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            Text = DefaultTitle + $" - {status}: {message} ({nowTime})";
-        }
+        MessageService.Show(_settings, message, status, this, title => Text = title);
     }
 
     private void textBox_KeyDown(object sender, KeyEventArgs e)
@@ -182,11 +177,11 @@ public partial class MainForm : Form
             try
             {
                 Clipboard.SetText(textBox.Text);
-                ShowMessage("Copied to clipboard", StatusText.Success);
+                ShowMessage("Copied to clipboard", MessageStatus.Success);
             }
             catch
             {
-                ShowMessage("Copy failed", StatusText.Error);
+                ShowMessage("Copy failed", MessageStatus.Error);
             }
         }
         else if (e.KeyCode == Keys.Escape)
@@ -194,10 +189,5 @@ public partial class MainForm : Form
             e.SuppressKeyPress = true;
             Close();
         }
-    }
-
-    enum StatusText
-    {
-        Success, Error, Warn, Info
     }
 }
