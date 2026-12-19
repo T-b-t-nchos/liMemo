@@ -23,11 +23,8 @@ public partial class SettingsForm : Form
         fontButton.Text = _settings.FontFamily;
         fontSizeNumeric.Value = (decimal)_settings.FontSize;
 
-        backgroundColorButton.BackColor =
-            ColorTranslator.FromHtml(_settings.BackgroundColor);
-
-        foregroundColorButton.BackColor =
-            ColorTranslator.FromHtml(_settings.ForegroundColor);
+        backgroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.BackgroundColor);
+        foregroundColorButton.BackColor = ColorTranslator.FromHtml(_settings.ForegroundColor);
 
         // Layout
         marginXNumeric.Value = _settings.MarginX;
@@ -36,43 +33,23 @@ public partial class SettingsForm : Form
 
         hideTitleBarCheckBox.Checked = _settings.HideTitleBar;
 
-        startPositionComboBox.DataSource =
-            Enum.GetValues<WindowPosition>();
-
-        startPositionComboBox.SelectedItem =
-            _settings.StartPosition;
+        startPositionComboBox.DataSource = Enum.GetValues<WindowPosition>();
+        startPositionComboBox.SelectedItem = _settings.StartPosition;
 
         // Behavior
-        messageDialogCheckBox.Checked =
-            _settings.MessageDisplayMode.HasFlag(
-                MessageDisplayMode.Dialog
-            );
+        messageDialogCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.Dialog);
+        messageNotificationCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.WindowsNotification);
+        messageTitleBarCheckBox.Checked = _settings.MessageDisplayMode.HasFlag(MessageDisplayMode.TitleBar);
 
-        messageNotificationCheckBox.Checked =
-            _settings.MessageDisplayMode.HasFlag(
-                MessageDisplayMode.WindowsNotification
-            );
-
-        messageTitleBarCheckBox.Checked =
-            _settings.MessageDisplayMode.HasFlag(
-                MessageDisplayMode.TitleBar
-            );
-
-        multilinePasteModeComboBox.DataSource =
-            Enum.GetValues<MultilinePasteMode>();
-
-        multilinePasteModeComboBox.SelectedItem =
-            _settings.MultilinePasteMode;
+        multilinePasteModeComboBox.DataSource = Enum.GetValues<MultilinePasteMode>();
+        multilinePasteModeComboBox.SelectedItem = _settings.MultilinePasteMode;
 
         _appliedSettings.CopyFrom(_settings);
     }
 
     private void fontButton_Click(object? sender, EventArgs e)
     {
-        using Font initialFont = new(
-            _settings.FontFamily,
-            (float)fontSizeNumeric.Value
-        );
+        using Font initialFont = new(_settings.FontFamily, (float)fontSizeNumeric.Value);
 
         using FontDialog dialog = new()
         {
@@ -88,11 +65,7 @@ public partial class SettingsForm : Form
 
         fontButton.Text = dialog.Font.FontFamily.Name;
 
-        fontSizeNumeric.Value = Math.Clamp(
-            (decimal)dialog.Font.Size,
-            fontSizeNumeric.Minimum,
-            fontSizeNumeric.Maximum
-        );
+        fontSizeNumeric.Value = Math.Clamp((decimal)dialog.Font.Size, fontSizeNumeric.Minimum, fontSizeNumeric.Maximum);
 
         UpdateApplyButtonState();
     }
@@ -175,22 +148,17 @@ public partial class SettingsForm : Form
             updatedSettings.FontFamily = fontButton.Text;
             updatedSettings.FontSize = (float)fontSizeNumeric.Value;
 
-            updatedSettings.BackgroundColor =
-                ToHex(backgroundColorButton.BackColor);
-
-            updatedSettings.ForegroundColor =
-                ToHex(foregroundColorButton.BackColor);
+            updatedSettings.BackgroundColor = ToHex(backgroundColorButton.BackColor);
+            updatedSettings.ForegroundColor = ToHex(foregroundColorButton.BackColor);
 
             // Layout
             updatedSettings.MarginX = (int)marginXNumeric.Value;
             updatedSettings.MarginY = (int)marginYNumeric.Value;
             updatedSettings.DefaultWidth = (int)defaultWidthNumeric.Value;
 
-            updatedSettings.HideTitleBar =
-                hideTitleBarCheckBox.Checked;
+            updatedSettings.HideTitleBar = hideTitleBarCheckBox.Checked;
 
-            updatedSettings.StartPosition =
-                (WindowPosition)startPositionComboBox.SelectedItem!;
+            updatedSettings.StartPosition = (WindowPosition)startPositionComboBox.SelectedItem!;
 
             // Behavior
             MessageDisplayMode displayMode = MessageDisplayMode.None;
@@ -211,9 +179,7 @@ public partial class SettingsForm : Form
             }
 
             updatedSettings.MessageDisplayMode = displayMode;
-
-            updatedSettings.MultilinePasteMode =
-                (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
+            updatedSettings.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
 
             updatedSettings.Validate();
 
@@ -228,13 +194,7 @@ public partial class SettingsForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                this,
-                ex.Message,
-                "Invalid settings",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning
-            );
+            MessageBox.Show(this, ex.Message, "Invalid settings", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
             return false;
         }
@@ -250,19 +210,15 @@ public partial class SettingsForm : Form
         currentSettings.FontFamily = fontButton.Text;
         currentSettings.FontSize = (float)fontSizeNumeric.Value;
 
-        currentSettings.BackgroundColor =
-            ToHex(backgroundColorButton.BackColor);
-
-        currentSettings.ForegroundColor =
-            ToHex(foregroundColorButton.BackColor);
+        currentSettings.BackgroundColor = ToHex(backgroundColorButton.BackColor);
+        currentSettings.ForegroundColor = ToHex(foregroundColorButton.BackColor);
 
         // Layout
         currentSettings.MarginX = (int)marginXNumeric.Value;
         currentSettings.MarginY = (int)marginYNumeric.Value;
         currentSettings.DefaultWidth = (int)defaultWidthNumeric.Value;
 
-        currentSettings.HideTitleBar =
-            hideTitleBarCheckBox.Checked;
+        currentSettings.HideTitleBar = hideTitleBarCheckBox.Checked;
 
         if (startPositionComboBox.SelectedItem is WindowPosition position)
         {
@@ -294,16 +250,10 @@ public partial class SettingsForm : Form
             currentSettings.MultilinePasteMode = pasteMode;
         }
 
-        applyButton.Enabled = !SettingsAreEqual(
-            currentSettings,
-            _appliedSettings
-        );
+        applyButton.Enabled = !SettingsAreEqual(currentSettings, _appliedSettings);
     }
 
-    private static bool SettingsAreEqual(
-        AppSettings left,
-        AppSettings right
-    )
+    private static bool SettingsAreEqual(AppSettings left, AppSettings right)
     {
         return
             left.FontFamily == right.FontFamily &&
