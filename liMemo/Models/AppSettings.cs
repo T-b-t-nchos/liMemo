@@ -13,6 +13,8 @@ internal class AppSettings
 
     public bool HideTitleBar { get; set; } = false;
 
+    public Position StartPosition { get; set; } = Position.BottomLeft;
+
     public void Validate()
     {
         Validate(FontFamily, nameof(FontFamily));
@@ -23,6 +25,8 @@ internal class AppSettings
 
         Validate(MarginX, 0, int.MaxValue, nameof(MarginX));
         Validate(MarginY, 0, int.MaxValue, nameof(MarginY));
+
+        Validate(StartPosition, nameof(StartPosition));
 
         // Validate(HideTitleBar, nameof(HideTitleBar));
     }
@@ -39,6 +43,8 @@ internal class AppSettings
         MarginY = source.MarginY;
 
         HideTitleBar = source.HideTitleBar;
+
+        StartPosition = source.StartPosition;
     }
 
     private static void Validate(string value, string propertyName, Func<string, bool>? predicate = null)
@@ -79,11 +85,36 @@ internal class AppSettings
         }
     }
 
+    private static void Validate<TEnum>(TEnum value, string propertyName) where TEnum : struct, Enum
+    {
+        if (!Enum.IsDefined(value))
+        {
+            throw new InvalidDataException(
+                $"{propertyName} is invalid."
+            );
+        }
+    }
+
     private static bool IsValidColor(string value)
     {
         return System.Text.RegularExpressions.Regex.IsMatch(
             value,
             @"^#[0-9A-Fa-f]{6}$"
         );
+    }
+
+    public enum Position
+    {
+        TopLeft,
+        TopCenter,
+        TopRight,
+
+        CenterLeft,
+        CenterCenter,
+        CenterRight,
+
+        BottomLeft,
+        BottomCenter,
+        BottomRight,
     }
 }

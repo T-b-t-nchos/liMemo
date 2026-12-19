@@ -111,23 +111,57 @@ public partial class MainForm : Form
         );
     }
 
-    // Position the form at the bottom-left corner of the screen
+    // Position the form based on the configured start position
     private void UpdateWindowPosition()
     {
-        int MarginX = _settings.MarginX;
-        int MarginY = _settings.MarginY;
-
         float dpiScale = DpiScale;
 
-        int marginLeft = (int)Math.Ceiling(MarginX * dpiScale);
-        int marginBottom = (int)Math.Ceiling(MarginY * dpiScale);
+        int marginX = (int)Math.Ceiling(_settings.MarginX * dpiScale);
+        int marginY = (int)Math.Ceiling(_settings.MarginY * dpiScale);
 
         Rectangle workingArea = Screen.FromControl(this).WorkingArea;
 
-        Location = new Point(
-            workingArea.Left + marginLeft,
-            workingArea.Bottom - Height - marginBottom
-        );
+        int x = _settings.StartPosition switch
+        {
+            AppSettings.Position.TopLeft or
+            AppSettings.Position.CenterLeft or
+            AppSettings.Position.BottomLeft
+                => workingArea.Left + marginX,
+
+            AppSettings.Position.TopCenter or
+            AppSettings.Position.CenterCenter or
+            AppSettings.Position.BottomCenter
+                => workingArea.Left + (workingArea.Width - Width) / 2,
+
+            AppSettings.Position.TopRight or
+            AppSettings.Position.CenterRight or
+            AppSettings.Position.BottomRight
+                => workingArea.Right - Width - marginX,
+
+            _ => workingArea.Left + marginX
+        };
+
+        int y = _settings.StartPosition switch
+        {
+            AppSettings.Position.TopLeft or
+            AppSettings.Position.TopCenter or
+            AppSettings.Position.TopRight
+                => workingArea.Top + marginY,
+
+            AppSettings.Position.CenterLeft or
+            AppSettings.Position.CenterCenter or
+            AppSettings.Position.CenterRight
+                => workingArea.Top + (workingArea.Height - Height) / 2,
+
+            AppSettings.Position.BottomLeft or
+            AppSettings.Position.BottomCenter or
+            AppSettings.Position.BottomRight
+                => workingArea.Bottom - Height - marginY,
+
+            _ => workingArea.Bottom - Height - marginY
+        };
+
+        Location = new Point(x, y);
     }
 
     private void ShowMessage(string message, StatusText status)
