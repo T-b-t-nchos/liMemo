@@ -70,6 +70,8 @@ internal sealed partial class AppContext : ApplicationContext
     {
         _mainForm = new MainForm(_settings);
 
+        _mainForm.ShowSettingsRequested += ShowSettingsForm;
+
         _mainForm.FormClosed += (_, _) =>
         {
             _mainForm = null;

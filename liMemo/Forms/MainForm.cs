@@ -11,6 +11,8 @@ public partial class MainForm : Form
 
     private readonly AppSettings _settings;
 
+    public event Action? ShowSettingsRequested;
+
     private float DpiScale => DeviceDpi / 96f;
 
     internal MainForm(AppSettings settings)
@@ -46,6 +48,62 @@ public partial class MainForm : Form
 
         UpdateWindowPosition();
         UpdateTitleBarColor();
+
+        AddContentsToSystemMenu();
+    }
+
+    private void AddContentsToSystemMenu()
+    {
+        if (_settings.Display.HideTitleBar)
+        {
+            return;
+        }
+
+        IntPtr hMenu = NativeMethods.GetSystemMenu(Handle, false);
+
+        if (hMenu == IntPtr.Zero)
+        {
+            return;
+        }
+
+        int itemCount = NativeMethods.GetMenuItemCount(hMenu);
+
+        if (itemCount < 2)
+        {
+            return;
+        }
+
+        // Insert Settings before Close.
+        NativeMethods.InsertMenuW(
+            hMenu,
+            (uint)(itemCount - 1),
+            NativeMethods.MF_BYPOSITION | NativeMethods.MF_STRING,
+            NativeMethods.ID_SETTINGS,
+            "Settings"
+        );
+
+        // Insert a separator between Settings and Close.
+        itemCount = NativeMethods.GetMenuItemCount(hMenu);
+
+        NativeMethods.InsertMenuW(
+            hMenu,
+            (uint)(itemCount - 1),
+            NativeMethods.MF_BYPOSITION | NativeMethods.MF_SEPARATOR,
+            0,
+            null
+        );
+    }
+
+    protected override void WndProc(ref Message m)
+    {
+        if (m.Msg == NativeMethods.WM_SYSCOMMAND &&
+            (nuint)m.WParam == NativeMethods.ID_SETTINGS)
+        {
+            ShowSettingsRequested?.Invoke();
+            return;
+        }
+
+        base.WndProc(ref m);
     }
 
     protected override void OnShown(EventArgs e)
@@ -83,7 +141,6 @@ public partial class MainForm : Form
         int nonClientHeight = Height - ClientSize.Height;
         int formHeight = windowHeight + nonClientHeight;
 
-        // Lock the window height while allowing horizontal resizing
         MinimumSize = new Size(400, formHeight);
         MaximumSize = new Size(8000, formHeight);
 
