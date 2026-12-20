@@ -63,7 +63,7 @@ jobs:
               -c Release `
               -r $env:RUNTIME `
               -f $env:TARGET_FRAMEWORK `
-              --self-contained true `
+              --self-contained false `
               "-p:PublishTrimmed=$env:PUBLISH_TRIMMED" `
               "-p:AssemblyName=$env:PROJECT_NAME" `
               -p:PublishSingleFile=true `
