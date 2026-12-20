@@ -1,13 +1,11 @@
 using liMemo.Models;
-using Microsoft.Windows.AppNotifications;
-using Microsoft.Windows.AppNotifications.Builder;
 using System.Diagnostics;
 
 namespace liMemo.Services;
 
 internal static class MessageService
 {
-    private static bool _isInitialized;
+    private static NotifyIcon? _notifyIcon;
 
     public static void Show(AppSettings settings, string message, MessageStatus status, Form? owner = null, Action<string>? titleBarAction = null)
     {
@@ -25,28 +23,23 @@ internal static class MessageService
 
         if (displayMode.HasFlag(MessageDisplayMode.TitleBar) && !settings.Display.HideTitleBar && titleBarAction is not null)
         {
-            string nowTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-
-            titleBarAction($"liMemo - {status}: {message} ({nowTime})");
+            titleBarAction($"liMemo - {status}: {message} ({DateTime.Now:yyyy-MM-dd HH:mm:ss})");
         }
     }
 
     private static void ShowDialog(string message, MessageStatus status, Form? owner)
     {
-        MessageBoxIcon icon = status switch
-        {
-            MessageStatus.Error => MessageBoxIcon.Error,
-            MessageStatus.Warn => MessageBoxIcon.Warning,
-            MessageStatus.Info => MessageBoxIcon.Information,
-            _ => MessageBoxIcon.Information
-        };
-
         MessageBox.Show(
             owner,
             message,
             "liMemo",
             MessageBoxButtons.OK,
-            icon
+            status switch
+            {
+                MessageStatus.Error => MessageBoxIcon.Error,
+                MessageStatus.Warn => MessageBoxIcon.Warning,
+                _ => MessageBoxIcon.Information
+            }
         );
     }
 
@@ -54,23 +47,31 @@ internal static class MessageService
     {
         try
         {
-            EnsureInitialized();
-
-            string title = status switch
+            _notifyIcon ??= new NotifyIcon
             {
-                MessageStatus.Success => "Success",
-                MessageStatus.Error => "Error",
-                MessageStatus.Warn => "Warning",
-                MessageStatus.Info => "Information",
-                _ => "liMemo"
+                Icon = SystemIcons.Application,
+                Text = "liMemo",
+                Visible = true
             };
 
-            var notification = new AppNotificationBuilder()
-                .AddText($"liMemo - {title}")
-                .AddText(message)
-                .BuildNotification();
-
-            AppNotificationManager.Default.Show(notification);
+            _notifyIcon.ShowBalloonTip(
+                3000,
+                $"liMemo - {status switch
+                {
+                    MessageStatus.Success => "Success",
+                    MessageStatus.Error => "Error",
+                    MessageStatus.Warn => "Warning",
+                    MessageStatus.Info => "Information",
+                    _ => "liMemo"
+                }}",
+                message,
+                status switch
+                {
+                    MessageStatus.Error => ToolTipIcon.Error,
+                    MessageStatus.Warn => ToolTipIcon.Warning,
+                    _ => ToolTipIcon.Info
+                }
+            );
         }
         catch (Exception ex)
         {
@@ -78,37 +79,10 @@ internal static class MessageService
         }
     }
 
-    private static void EnsureInitialized()
-    {
-        if (_isInitialized)
-        {
-            return;
-        }
-
-        AppNotificationManager.Default.NotificationInvoked += OnNotificationInvoked;
-
-        AppNotificationManager.Default.Register();
-
-        _isInitialized = true;
-    }
-
-    private static void OnNotificationInvoked(AppNotificationManager sender, AppNotificationActivatedEventArgs args)
-    {
-        // Notification activation is not handled yet.
-    }
-
     public static void Shutdown()
     {
-        if (!_isInitialized)
-        {
-            return;
-        }
-
-        AppNotificationManager.Default.Unregister();
-
-        AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
-
-        _isInitialized = false;
+        _notifyIcon?.Dispose();
+        _notifyIcon = null;
     }
 }
 
