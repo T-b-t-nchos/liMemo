@@ -71,7 +71,7 @@ jobs:
               -p:PublishDir=bin `
               -p:EnableMsixTooling=true
 
-            Copy-Item "..\THIRD-PARTY-NOTICES.txt" "bin\THIRD-PARTY-NOTICES.txt" -Force
+            # Copy-Item "..\THIRD-PARTY-NOTICES.txt" "bin\THIRD-PARTY-NOTICES.txt" -Force
 
             Write-Host "--- bin contents ($env:RUNTIME) ---"
             Get-ChildItem -Force bin | Format-Table -AutoSize
