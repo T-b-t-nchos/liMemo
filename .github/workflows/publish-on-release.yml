@@ -1,4 +1,4 @@
-﻿name: 💡 | Publish
+name: 💡 | Publish
 
 on:
   release:
@@ -68,7 +68,8 @@ jobs:
               "-p:AssemblyName=$env:PROJECT_NAME" `
               -p:PublishSingleFile=true `
               $extraFlags `
-              -p:PublishDir=bin
+              -p:PublishDir=bin `
+              -p:EnableMsixTooling=true
 
             Write-Host "--- bin contents ($env:RUNTIME) ---"
             Get-ChildItem -Force bin | Format-Table -AutoSize
