@@ -32,7 +32,6 @@ Designed to be simple and unobtrusive, liMemo provides a convenient way to creat
 
 - Windows 11 22H2 or later
 - .Net 10 Runtime
-- Windows App SDK Runtime 2.x
 
 ## Installation
 

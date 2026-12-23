@@ -32,7 +32,6 @@ liMemo は、Windows 11 向けの軽量なデスクトップメモアプリケ�
 
 - Windows 11 22H2 以降
 - .Net 10 Runtime
-- Windows App SDK Runtime 2.x
 
 ## インストール
 
