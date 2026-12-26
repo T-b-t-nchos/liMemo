@@ -247,9 +247,38 @@ public partial class MainForm : Form
         MessageService.Show(_settings, message, status, this, title => Text = title);
     }
 
+    private void SaveAs()
+    {
+        using SaveFileDialog dialog = new()
+        {
+            DefaultExt = "txt",
+            Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*",
+            RestoreDirectory = true
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            File.WriteAllText(dialog.FileName, textBox.Text);
+            ShowMessage("File saved", MessageStatus.Success);
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Failed to save file: {ex.Message}", MessageStatus.Error);
+        }
+    }
+
     private void TextBox_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Enter)
+        if (e.KeyData == (Keys.Control | Keys.Shift | Keys.S))
+        {
+            e.SuppressKeyPress = true;
+            SaveAs();
+        }
+        else if (e.KeyCode == Keys.Enter)
         {
             e.SuppressKeyPress = true;
 

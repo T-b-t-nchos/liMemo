@@ -71,6 +71,7 @@ Designed to be simple and unobtrusive, liMemo provides a convenient way to creat
 | Open memo window | `Ctrl + Shift + Space` |
 | Close memo window | `Esc` |
 | Copy text | `Enter` |
+| Save the current memo as a file | `Ctrl + Shift + S` |
 
 ## Settings
 
