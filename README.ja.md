@@ -100,6 +100,7 @@ liMemo は、Windows 11 向けの軽量なデスクトップメモアプリケ�
 | 項目 | 説明 |
 | --- | --- |
 | `Message display` | メッセージの表示方法を選択します（ダイアログ、通知、タイトルバー） |
+| `Right-to-left text` | メモの書字方向を右から左にします（アラビア語やヘブライ語など）。 |
 | `Multi-line paste` | 他のアプリケーションから複数行のテキストを貼り付ける際の改行処理を選択します（改行を削除、先頭行のみ保持、改行をスペースに置換） |
 | `Shortcut key` | テキストボックスをクリックしてキーの組み合わせを入力し、メモウィンドウを開くためのグローバルショートカットを変更します |
 
@@ -141,6 +142,7 @@ liMemo は、アプリケーションの設定を JSON ファイルに保存し�
         "MessageDisplayMode": "WindowsNotification"
     },
     "Input": {
+        "RightToLeftText": false,
         "MultilinePasteMode": "ReplaceLineBreaksWithSpaces"
     },
     "Hotkey": {

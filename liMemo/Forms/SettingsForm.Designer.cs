@@ -56,6 +56,7 @@ namespace liMemo.Forms
             multilinePasteModeLabel = new Label();
             multilinePasteModeComboBox = new ComboBox();
             hotkeyLabel = new Label();
+            rightToLeftCheckBox = new CheckBox();
             hotkeyTextBox = new TextBox();
             startupGroupBox = new GroupBox();
             startupTable = new TableLayoutPanel();
@@ -99,7 +100,7 @@ namespace liMemo.Forms
             rootLayout.RowCount = 2;
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            rootLayout.Size = new Size(560, 720);
+            rootLayout.Size = new Size(560, 752);
             rootLayout.TabIndex = 0;
             // 
             // contentLayout
@@ -118,9 +119,9 @@ namespace liMemo.Forms
             contentLayout.RowCount = 4;
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 178F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 132F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 164F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 136F));
-            contentLayout.Size = new Size(560, 664);
+            contentLayout.Size = new Size(560, 696);
             contentLayout.TabIndex = 0;
             // 
             // appearanceGroupBox
@@ -442,7 +443,7 @@ namespace liMemo.Forms
             behaviorGroupBox.Margin = new Padding(2);
             behaviorGroupBox.Name = "behaviorGroupBox";
             behaviorGroupBox.Padding = new Padding(8);
-            behaviorGroupBox.Size = new Size(544, 128);
+            behaviorGroupBox.Size = new Size(544, 160);
             behaviorGroupBox.TabIndex = 2;
             behaviorGroupBox.TabStop = false;
             behaviorGroupBox.Text = "Behavior";
@@ -458,15 +459,17 @@ namespace liMemo.Forms
             behaviorTable.Controls.Add(multilinePasteModeComboBox, 1, 1);
             behaviorTable.Controls.Add(hotkeyLabel, 0, 2);
             behaviorTable.Controls.Add(hotkeyTextBox, 1, 2);
+            behaviorTable.Controls.Add(rightToLeftCheckBox, 1, 3);
             behaviorTable.Dock = DockStyle.Top;
             behaviorTable.Location = new Point(8, 24);
             behaviorTable.Margin = new Padding(0);
             behaviorTable.Name = "behaviorTable";
-            behaviorTable.RowCount = 3;
+            behaviorTable.RowCount = 4;
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
-            behaviorTable.Size = new Size(528, 96);
+            behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            behaviorTable.Size = new Size(528, 128);
             behaviorTable.TabIndex = 0;
             // 
             // messageDisplayLabel
@@ -566,12 +569,21 @@ namespace liMemo.Forms
             hotkeyTextBox.TabIndex = 5;
             hotkeyTextBox.Enter += HotkeyTextBox_Enter;
             hotkeyTextBox.KeyDown += HotkeyTextBox_KeyDown;
+            //
+            // rightToLeftCheckBox
+            //
+            rightToLeftCheckBox.Anchor = AnchorStyles.Left;
+            rightToLeftCheckBox.AutoSize = true;
+            rightToLeftCheckBox.Name = "rightToLeftCheckBox";
+            rightToLeftCheckBox.TabIndex = 6;
+            rightToLeftCheckBox.Text = "Right-to-left text";
+            rightToLeftCheckBox.CheckedChanged += SettingControl_ValueChanged;
             // 
             // startupGroupBox
             // 
             startupGroupBox.Controls.Add(startupTable);
             startupGroupBox.Dock = DockStyle.Fill;
-            startupGroupBox.Location = new Point(8, 524);
+            startupGroupBox.Location = new Point(8, 556);
             startupGroupBox.Margin = new Padding(2);
             startupGroupBox.Name = "startupGroupBox";
             startupGroupBox.Padding = new Padding(8);
@@ -663,7 +675,7 @@ namespace liMemo.Forms
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Dock = DockStyle.Fill;
             buttonPanel.FlowDirection = FlowDirection.RightToLeft;
-            buttonPanel.Location = new Point(0, 664);
+            buttonPanel.Location = new Point(0, 696);
             buttonPanel.Margin = new Padding(0);
             buttonPanel.Name = "buttonPanel";
             buttonPanel.Padding = new Padding(8, 10, 0, 8);
@@ -709,7 +721,7 @@ namespace liMemo.Forms
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Window;
             CancelButton = cancelButton;
-            ClientSize = new Size(560, 720);
+            ClientSize = new Size(560, 752);
             Controls.Add(rootLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -788,6 +800,7 @@ namespace liMemo.Forms
         private ComboBox multilinePasteModeComboBox;
         private Label hotkeyLabel;
         private TextBox hotkeyTextBox;
+        private CheckBox rightToLeftCheckBox;
         private GroupBox startupGroupBox;
         private TableLayoutPanel startupTable;
         private CheckBox startupEnabledCheckBox;

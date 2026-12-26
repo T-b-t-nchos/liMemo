@@ -29,7 +29,13 @@ public partial class MainForm : Form
             Text = string.Empty;
         }
 
+        ApplyTextDirection();
         textBox.PasteMode = _settings.Input.MultilinePasteMode;
+    }
+
+    internal void ApplyTextDirection()
+    {
+        textBox.RightToLeft = _settings.Input.RightToLeftText ? RightToLeft.Yes : RightToLeft.No;
     }
 
     protected override void OnHandleCreated(EventArgs e)

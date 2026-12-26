@@ -113,6 +113,7 @@ internal sealed partial class AppContext : ApplicationContext
 
             _settingsForm.SettingsApplied += (_, _) =>
             {
+                _mainForm?.ApplyTextDirection();
                 try
                 {
                     _settingsService.Save(_settings);
