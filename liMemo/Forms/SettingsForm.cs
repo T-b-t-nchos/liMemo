@@ -50,6 +50,10 @@ public partial class SettingsForm : Form
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
+        // Include both padding edges after WinForms has scaled the rows for the display.
+        int contentHeight = contentLayout.GetRowHeights().Sum() + contentLayout.Padding.Vertical;
+        contentLayout.AutoScrollMinSize = new Size(0, contentHeight);
+
         try
         {
             DefaultTextSaved(_defaultText.Load());
