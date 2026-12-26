@@ -100,6 +100,7 @@ Designed to be simple and unobtrusive, liMemo provides a convenient way to creat
 | Name | Description |
 | --- | --- |
 | `Message display` | Select how messages are displayed (Dialog, Notification, or title bar) |
+| `Right-to-left text` | Use right-to-left paragraph direction for memo text, for example when writing in Arabic or Hebrew. |
 | `Multi-line paste` | Select how line breaks are handled when pasting multi-line text (Remove line breaks, Keep first line only, or Replace line breaks with spaces) |
 | `Shortcut key` | Click the field and press a key combination to change the global shortcut for opening the memo window |
 
@@ -141,6 +142,7 @@ The configuration file is created and managed automatically by the application. 
         "MessageDisplayMode": "WindowsNotification"
     },
     "Input": {
+        "RightToLeftText": false,
         "MultilinePasteMode": "ReplaceLineBreaksWithSpaces"
     },
     "Hotkey": {

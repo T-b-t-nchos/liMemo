@@ -73,6 +73,7 @@ public partial class SettingsForm : Form
         messageNotificationCheckBox.Checked = _settings.Display.MessageDisplayMode.HasFlag(MessageDisplayMode.WindowsNotification);
         messageTitleBarCheckBox.Checked = _settings.Display.MessageDisplayMode.HasFlag(MessageDisplayMode.TitleBar);
 
+        rightToLeftCheckBox.Checked = _settings.Input.RightToLeftText;
         multilinePasteModeComboBox.DataSource = Enum.GetValues<MultilinePasteMode>();
         multilinePasteModeComboBox.SelectedItem = _settings.Input.MultilinePasteMode;
 
@@ -518,6 +519,7 @@ public partial class SettingsForm : Form
             }
 
             updatedSettings.Display.MessageDisplayMode = displayMode;
+            updatedSettings.Input.RightToLeftText = rightToLeftCheckBox.Checked;
             updatedSettings.Input.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
 
             // Hotkey
@@ -641,6 +643,7 @@ public partial class SettingsForm : Form
 
         currentSettings.Display.MessageDisplayMode = displayMode;
 
+        currentSettings.Input.RightToLeftText = rightToLeftCheckBox.Checked;
         if (multilinePasteModeComboBox.SelectedItem is MultilinePasteMode pasteMode)
         {
             currentSettings.Input.MultilinePasteMode = pasteMode;
@@ -694,6 +697,7 @@ public partial class SettingsForm : Form
             left.Display.DisplayDeviceName == right.Display.DisplayDeviceName &&
             left.Display.MessageDisplayMode == right.Display.MessageDisplayMode &&
 
+            left.Input.RightToLeftText == right.Input.RightToLeftText &&
             left.Input.MultilinePasteMode == right.Input.MultilinePasteMode &&
 
             left.Hotkey.Key == right.Hotkey.Key &&

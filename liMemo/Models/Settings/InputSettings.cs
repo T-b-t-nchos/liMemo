@@ -2,6 +2,8 @@ namespace liMemo.Models.Settings;
 
 internal class InputSettings
 {
+    public bool RightToLeftText { get; set; }
+
     public MultilinePasteMode MultilinePasteMode { get; set; } =
         MultilinePasteMode.ReplaceLineBreaksWithSpaces;
 
@@ -14,6 +16,7 @@ internal class InputSettings
     {
         ArgumentNullException.ThrowIfNull(source);
 
+        RightToLeftText = source.RightToLeftText;
         MultilinePasteMode = source.MultilinePasteMode;
     }
 }
