@@ -110,6 +110,15 @@ public partial class MainForm : Form
         }
 
         base.WndProc(ref m);
+
+        if (m.Msg == NativeMethods.WM_NCHITTEST && m.Result == NativeMethods.HTCLIENT)
+        {
+            var point = PointToClient(new Point(unchecked((int)m.LParam)));
+            if (!textBox.Bounds.Contains(point))
+            {
+                m.Result = NativeMethods.HTCAPTION;
+            }
+        }
     }
 
     protected override void OnShown(EventArgs e)
