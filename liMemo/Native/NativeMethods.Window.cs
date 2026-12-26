@@ -4,6 +4,10 @@ namespace liMemo.Native;
 
 internal static partial class NativeMethods
 {
+    internal const int WM_NCHITTEST = 0x0084;
+    internal const int HTCLIENT = 1;
+    internal const int HTCAPTION = 2;
+
     [LibraryImport("dwmapi.dll")]
     internal static partial int DwmSetWindowAttribute(
         IntPtr hwnd,
