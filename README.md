@@ -62,7 +62,7 @@ Designed to be simple and unobtrusive, liMemo provides a convenient way to creat
 1. Launch liMemo.
 2. Enter your notes in the memo window.
 3. Press `Enter` to copy the text to the clipboard.
-4. Press `Esc` to clear the text and close the window.
+4. Press `Esc` to close the window. The next memo opens with your saved default text.
 
 ### Keyboard Shortcuts
 
@@ -71,6 +71,7 @@ Designed to be simple and unobtrusive, liMemo provides a convenient way to creat
 | Open memo window | `Ctrl + Shift + Space` |
 | Close memo window | `Esc` |
 | Copy text | `Enter` |
+| Set the current memo as default text | `Ctrl + S` |
 | Save the current memo as a file | `Ctrl + Shift + S` |
 
 ## Settings
@@ -104,6 +105,8 @@ Designed to be simple and unobtrusive, liMemo provides a convenient way to creat
 | `Right-to-left text` | Use right-to-left paragraph direction for memo text, for example when writing in Arabic or Hebrew. |
 | `Multi-line paste` | Select how line breaks are handled when pasting multi-line text (Remove line breaks, Keep first line only, or Replace line breaks with spaces) |
 | `Shortcut key` | Click the field and press a key combination to change the global shortcut for opening the memo window |
+| `Default text` | Edit the text shown when opening a memo. Clear the field and click `Apply` to start with a blank memo |
+| `Automatically save memo as default text` | Save edits, including clearing the memo, after 0.5 seconds of inactivity or on close. Off by default |
 
 ### Startup
 
@@ -121,6 +124,8 @@ The configuration file is created and managed automatically by the application. 
 
 > [!NOTE]
 > Configuration file: `%AppData%\liMemo\settings.json`
+
+The default text is stored separately in `%AppData%\liMemo\default.txt` as UTF-8.
 
 ### Default Configuration
 
@@ -144,7 +149,8 @@ The configuration file is created and managed automatically by the application. 
     },
     "Input": {
         "RightToLeftText": false,
-        "MultilinePasteMode": "ReplaceLineBreaksWithSpaces"
+        "MultilinePasteMode": "ReplaceLineBreaksWithSpaces",
+        "AutoSaveDefaultText": false
     },
     "Hotkey": {
         "Key": 32,
