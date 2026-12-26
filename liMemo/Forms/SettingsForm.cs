@@ -16,6 +16,8 @@ public partial class SettingsForm : Form
     private readonly AppSettings _settings;
     private readonly AppSettings _appliedSettings = new();
     private readonly HotkeyService _hotkeyService;
+    private readonly DefaultTextService _defaultText;
+    private string _savedText = string.Empty;
 
     private int _hotkeyKey;
     private HotkeyModifiers _hotkeyModifiers;
@@ -30,18 +32,52 @@ public partial class SettingsForm : Form
         public string Value => IsPrimary ? string.Empty : DeviceName;
     }
 
-    internal SettingsForm(AppSettings settings, HotkeyService hotkeyService)
+    internal SettingsForm(AppSettings settings, HotkeyService hotkeyService, DefaultTextService defaultText)
     {
         InitializeComponent();
 
         _settings = settings;
         _hotkeyService = hotkeyService;
+        _defaultText = defaultText;
 
         InitializeSettings();
         UpdateStartupStatus();
         UpdateApplyButtonState();
 
         ThemeService.Apply(this, _settings.Appearance.Theme);
+    }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        // Include both padding edges after WinForms has scaled the rows for the display.
+        int contentHeight = contentLayout.GetRowHeights().Sum() + contentLayout.Padding.Vertical;
+        contentLayout.AutoScrollMinSize = new Size(0, contentHeight);
+
+        try
+        {
+            DefaultTextSaved(_defaultText.Load());
+        }
+        catch (Exception ex)
+        {
+            defaultTextBox.Enabled = false;
+            MessageBox.Show(this, ex.Message, "Failed to load default text",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        _defaultText.Saved += DefaultTextSaved;
+        Disposed += (_, _) => _defaultText.Saved -= DefaultTextSaved;
+    }
+
+    private void DefaultTextSaved(string text)
+    {
+        bool editing = defaultTextBox.Text != _savedText;
+        _savedText = text;
+        if (!editing)
+        {
+            defaultTextBox.Text = text;
+        }
+        defaultTextBox.Enabled = true;
+        UpdateApplyButtonState();
     }
 
     private void InitializeSettings()
@@ -76,6 +112,8 @@ public partial class SettingsForm : Form
         rightToLeftCheckBox.Checked = _settings.Input.RightToLeftText;
         multilinePasteModeComboBox.DataSource = Enum.GetValues<MultilinePasteMode>();
         multilinePasteModeComboBox.SelectedItem = _settings.Input.MultilinePasteMode;
+        autoSaveDefaultCheckBox.Checked = _settings.Input.AutoSaveDefaultText;
+        defaultTextBox.PasteMode = _settings.Input.MultilinePasteMode;
 
         _hotkeyKey = _settings.Hotkey.Key;
         _hotkeyModifiers = _settings.Hotkey.Modifiers;
@@ -447,6 +485,11 @@ public partial class SettingsForm : Form
 
     private void SettingControl_ValueChanged(object? sender, EventArgs e)
     {
+        if (sender == rightToLeftCheckBox)
+        {
+            defaultTextBox.RightToLeft = rightToLeftCheckBox.Checked ? RightToLeft.Yes : RightToLeft.No;
+        }
+
         UpdateApplyButtonState();
     }
 
@@ -521,6 +564,7 @@ public partial class SettingsForm : Form
             updatedSettings.Display.MessageDisplayMode = displayMode;
             updatedSettings.Input.RightToLeftText = rightToLeftCheckBox.Checked;
             updatedSettings.Input.MultilinePasteMode = (MultilinePasteMode)multilinePasteModeComboBox.SelectedItem!;
+            updatedSettings.Input.AutoSaveDefaultText = autoSaveDefaultCheckBox.Checked;
 
             // Hotkey
             updatedSettings.Hotkey.Key = _hotkeyKey;
@@ -562,6 +606,12 @@ public partial class SettingsForm : Form
             }
 
             ApplyStartupSettings(updatedSettings);
+
+            if (defaultTextBox.Text != _savedText)
+            {
+                _defaultText.Save(defaultTextBox.Text);
+            }
+            defaultTextBox.PasteMode = updatedSettings.Input.MultilinePasteMode;
 
             _settings.CopyFrom(updatedSettings);
             _appliedSettings.CopyFrom(updatedSettings);
@@ -657,7 +707,9 @@ public partial class SettingsForm : Form
         currentSettings.Startup.Enabled = startupEnabledCheckBox.Checked;
         currentSettings.Startup.ExecutablePath = startupPathTextBox.Text.Trim();
 
-        bool settingsChanged = !SettingsAreEqual(currentSettings, _appliedSettings);
+        currentSettings.Input.AutoSaveDefaultText = autoSaveDefaultCheckBox.Checked;
+        bool settingsChanged = !SettingsAreEqual(currentSettings, _appliedSettings)
+            || defaultTextBox.Text != _savedText;
         bool startupRegistrationOutOfSync = IsStartupRegistrationOutOfSync(currentSettings);
 
         applyButton.Enabled = settingsChanged || startupRegistrationOutOfSync;
@@ -699,6 +751,7 @@ public partial class SettingsForm : Form
 
             left.Input.RightToLeftText == right.Input.RightToLeftText &&
             left.Input.MultilinePasteMode == right.Input.MultilinePasteMode &&
+            left.Input.AutoSaveDefaultText == right.Input.AutoSaveDefaultText &&
 
             left.Hotkey.Key == right.Hotkey.Key &&
             left.Hotkey.Modifiers == right.Hotkey.Modifiers &&

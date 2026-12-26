@@ -9,6 +9,7 @@ internal sealed partial class AppContext : ApplicationContext
     private readonly HotkeyService _hotkeyService;
     private readonly TrayIconService _trayIconService;
     private readonly SettingsService _settingsService;
+    private readonly DefaultTextService _defaultText = new();
 
     private readonly AppSettings _settings;
 
@@ -68,7 +69,7 @@ internal sealed partial class AppContext : ApplicationContext
 
     private void PreloadMainForm()
     {
-        _mainForm = new MainForm(_settings);
+        _mainForm = new MainForm(_settings, _defaultText);
 
         _mainForm.ShowSettingsRequested += ShowSettingsForm;
 
@@ -104,7 +105,7 @@ internal sealed partial class AppContext : ApplicationContext
     {
         if (_settingsForm is null || _settingsForm.IsDisposed)
         {
-            _settingsForm = new SettingsForm(_settings, _hotkeyService);
+            _settingsForm = new SettingsForm(_settings, _hotkeyService, _defaultText);
 
             _settingsForm.FormClosed += (_, _) =>
             {

@@ -62,7 +62,7 @@ liMemo は、Windows 11 向けの軽量なデスクトップメモアプリケ�
 1. liMemo を起動します。
 2. メモウィンドウにテキストを入力します。
 3. `Enter` キーを押すと、テキストがクリップボードにコピーされます。
-4. `Esc` キーを押すと、テキストが消去され、ウィンドウが閉じます。
+4. `Esc` キーで閉じます。次に開くと、保存したデフォルトテキストが表示されます。
 
 ### キーボードショートカット
 
@@ -71,6 +71,8 @@ liMemo は、Windows 11 向けの軽量なデスクトップメモアプリケ�
 | メモウィンドウを開く | `Ctrl + Shift + Space` |
 | メモウィンドウを閉じる | `Esc` |
 | テキストをコピー | `Enter` |
+| 現在のメモをデフォルトテキストに設定 | `Ctrl + S` |
+| 現在のメモに名前を付けて保存 | `Ctrl + Shift + S` |
 
 ## 設定
 
@@ -103,6 +105,8 @@ liMemo は、Windows 11 向けの軽量なデスクトップメモアプリケ�
 | `Right-to-left text` | メモの書字方向を右から左にします（アラビア語やヘブライ語など）。 |
 | `Multi-line paste` | 他のアプリケーションから複数行のテキストを貼り付ける際の改行処理を選択します（改行を削除、先頭行のみ保持、改行をスペースに置換） |
 | `Shortcut key` | テキストボックスをクリックしてキーの組み合わせを入力し、メモウィンドウを開くためのグローバルショートカットを変更します |
+| `Default text` | メモを開いたときの本文を編集します。空欄で `Apply` を押すと解除できます |
+| `Automatically save memo as default text` | 入力が止まってから0.5秒後、または閉じるときに、空欄も含めて変更を保存します。初期状態はオフです |
 
 ### スタートアップ
 
@@ -120,6 +124,8 @@ liMemo は、アプリケーションの設定を JSON ファイルに保存し�
 
 > [!NOTE]
 > 設定ファイルの保存先: `%AppData%\liMemo\settings.json`
+
+デフォルトテキストの本文は `%AppData%\liMemo\default.txt` に UTF-8 で保存されます。
 
 ### デフォルト設定
 
@@ -143,7 +149,8 @@ liMemo は、アプリケーションの設定を JSON ファイルに保存し�
     },
     "Input": {
         "RightToLeftText": false,
-        "MultilinePasteMode": "ReplaceLineBreaksWithSpaces"
+        "MultilinePasteMode": "ReplaceLineBreaksWithSpaces",
+        "AutoSaveDefaultText": false
     },
     "Hotkey": {
         "Key": 32,

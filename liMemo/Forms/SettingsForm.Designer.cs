@@ -55,6 +55,9 @@ namespace liMemo.Forms
             messageTitleBarCheckBox = new CheckBox();
             multilinePasteModeLabel = new Label();
             multilinePasteModeComboBox = new ComboBox();
+            defaultTextLabel = new Label();
+            defaultTextBox = new liMemo.Controls.CustomTextBox();
+            autoSaveDefaultCheckBox = new CheckBox();
             hotkeyLabel = new Label();
             rightToLeftCheckBox = new CheckBox();
             hotkeyTextBox = new TextBox();
@@ -105,6 +108,7 @@ namespace liMemo.Forms
             // 
             // contentLayout
             // 
+            contentLayout.AutoScroll = true;
             contentLayout.ColumnCount = 1;
             contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             contentLayout.Controls.Add(appearanceGroupBox, 0, 0);
@@ -119,7 +123,7 @@ namespace liMemo.Forms
             contentLayout.RowCount = 4;
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 178F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
-            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 164F));
+            contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 228F));
             contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 136F));
             contentLayout.Size = new Size(560, 696);
             contentLayout.TabIndex = 0;
@@ -443,7 +447,7 @@ namespace liMemo.Forms
             behaviorGroupBox.Margin = new Padding(2);
             behaviorGroupBox.Name = "behaviorGroupBox";
             behaviorGroupBox.Padding = new Padding(8);
-            behaviorGroupBox.Size = new Size(544, 160);
+            behaviorGroupBox.Size = new Size(544, 224);
             behaviorGroupBox.TabIndex = 2;
             behaviorGroupBox.TabStop = false;
             behaviorGroupBox.Text = "Behavior";
@@ -460,16 +464,21 @@ namespace liMemo.Forms
             behaviorTable.Controls.Add(hotkeyLabel, 0, 2);
             behaviorTable.Controls.Add(hotkeyTextBox, 1, 2);
             behaviorTable.Controls.Add(rightToLeftCheckBox, 1, 3);
+            behaviorTable.Controls.Add(defaultTextLabel, 0, 4);
+            behaviorTable.Controls.Add(defaultTextBox, 1, 4);
+            behaviorTable.Controls.Add(autoSaveDefaultCheckBox, 1, 5);
             behaviorTable.Dock = DockStyle.Top;
             behaviorTable.Location = new Point(8, 24);
             behaviorTable.Margin = new Padding(0);
             behaviorTable.Name = "behaviorTable";
-            behaviorTable.RowCount = 4;
+            behaviorTable.RowCount = 6;
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
             behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
-            behaviorTable.Size = new Size(528, 128);
+            behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            behaviorTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            behaviorTable.Size = new Size(528, 192);
             behaviorTable.TabIndex = 0;
             // 
             // messageDisplayLabel
@@ -578,12 +587,36 @@ namespace liMemo.Forms
             rightToLeftCheckBox.TabIndex = 6;
             rightToLeftCheckBox.Text = "Right-to-left text";
             rightToLeftCheckBox.CheckedChanged += SettingControl_ValueChanged;
+            //
+            // defaultTextLabel
+            //
+            defaultTextLabel.Dock = DockStyle.Fill;
+            defaultTextLabel.Name = "defaultTextLabel";
+            defaultTextLabel.TabIndex = 7;
+            defaultTextLabel.Text = "Default text";
+            defaultTextLabel.TextAlign = ContentAlignment.MiddleLeft;
+            //
+            // defaultTextBox
+            //
+            defaultTextBox.Dock = DockStyle.Fill;
+            defaultTextBox.Name = "defaultTextBox";
+            defaultTextBox.TabIndex = 8;
+            defaultTextBox.TextChanged += SettingControl_ValueChanged;
+            //
+            // autoSaveDefaultCheckBox
+            //
+            autoSaveDefaultCheckBox.Anchor = AnchorStyles.Left;
+            autoSaveDefaultCheckBox.AutoSize = true;
+            autoSaveDefaultCheckBox.Name = "autoSaveDefaultCheckBox";
+            autoSaveDefaultCheckBox.TabIndex = 9;
+            autoSaveDefaultCheckBox.Text = "Automatically save memo as default text";
+            autoSaveDefaultCheckBox.CheckedChanged += SettingControl_ValueChanged;
             // 
             // startupGroupBox
             // 
             startupGroupBox.Controls.Add(startupTable);
             startupGroupBox.Dock = DockStyle.Fill;
-            startupGroupBox.Location = new Point(8, 556);
+            startupGroupBox.Location = new Point(8, 620);
             startupGroupBox.Margin = new Padding(2);
             startupGroupBox.Name = "startupGroupBox";
             startupGroupBox.Padding = new Padding(8);
@@ -798,6 +831,9 @@ namespace liMemo.Forms
 
         private Label multilinePasteModeLabel;
         private ComboBox multilinePasteModeComboBox;
+        private Label defaultTextLabel;
+        private liMemo.Controls.CustomTextBox defaultTextBox;
+        private CheckBox autoSaveDefaultCheckBox;
         private Label hotkeyLabel;
         private TextBox hotkeyTextBox;
         private CheckBox rightToLeftCheckBox;

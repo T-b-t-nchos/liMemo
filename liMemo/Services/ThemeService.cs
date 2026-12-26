@@ -74,6 +74,11 @@ internal static class ThemeService
         {
             control.ForeColor = foreColor;
 
+            if (control is ScrollableControl { AutoScroll: true })
+            {
+                NativeMethods.SetWindowTheme(control.Handle, theme == UiTheme.Dark ? "DarkMode_Explorer" : "Explorer", null);
+            }
+
             switch (control)
             {
                 case TableLayoutPanel:

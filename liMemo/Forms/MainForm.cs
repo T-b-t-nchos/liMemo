@@ -10,16 +10,23 @@ public partial class MainForm : Form
     const string DefaultTitle = "liMemo";
 
     private readonly AppSettings _settings;
+    private readonly DefaultTextService _defaultText;
+    private readonly System.Windows.Forms.Timer _autoSaveTimer;
+    private string _lastDefault = string.Empty;
 
     public event Action? ShowSettingsRequested;
 
     private float DpiScale => DeviceDpi / 96f;
 
-    internal MainForm(AppSettings settings)
+    internal MainForm(AppSettings settings, DefaultTextService defaultText)
     {
         InitializeComponent();
 
         _settings = settings;
+        _defaultText = defaultText;
+        components ??= new System.ComponentModel.Container();
+        _autoSaveTimer = new System.Windows.Forms.Timer(components) { Interval = 500 };
+        _autoSaveTimer.Tick += (_, _) => FlushAutoSave();
 
         Width = _settings.Display.DefaultWidth;
 
@@ -28,9 +35,78 @@ public partial class MainForm : Form
             ControlBox = !_settings.Display.HideTitleBar;
             Text = string.Empty;
         }
+    }
 
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
         ApplyTextDirection();
         textBox.PasteMode = _settings.Input.MultilinePasteMode;
+        try
+        {
+            _lastDefault = _defaultText.Load();
+            textBox.Text = _lastDefault;
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Failed to load default text: {ex.Message}", MessageStatus.Error);
+        }
+
+        _defaultText.Saved += DefaultTextSaved;
+        Disposed += (_, _) => _defaultText.Saved -= DefaultTextSaved;
+        textBox.TextChanged += ScheduleAutoSave;
+    }
+
+    private void DefaultTextSaved(string text)
+    {
+        // Preserve an unsaved draft when the default changes in Settings.
+        if (textBox.Text == _lastDefault && textBox.Text != text)
+        {
+            textBox.Text = text;
+        }
+        _lastDefault = text;
+        _autoSaveTimer.Stop();
+    }
+
+    private void ScheduleAutoSave(object? sender, EventArgs e)
+    {
+        _autoSaveTimer.Stop();
+        if (_settings.Input.AutoSaveDefaultText)
+        {
+            _autoSaveTimer.Start();
+        }
+    }
+
+    private void FlushAutoSave()
+    {
+        if (_autoSaveTimer.Enabled && _settings.Input.AutoSaveDefaultText)
+        {
+            SaveDefaultText(showSuccess: false);
+        }
+        _autoSaveTimer.Stop();
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        FlushAutoSave();
+        base.OnFormClosing(e);
+    }
+
+    private void SaveDefaultText(bool showSuccess)
+    {
+        _autoSaveTimer.Stop();
+        try
+        {
+            _defaultText.Save(textBox.Text);
+            if (showSuccess)
+            {
+                ShowMessage("Default text saved", MessageStatus.Success);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Failed to save default text: {ex.Message}", MessageStatus.Error);
+        }
     }
 
     internal void ApplyTextDirection()
@@ -247,9 +323,43 @@ public partial class MainForm : Form
         MessageService.Show(_settings, message, status, this, title => Text = title);
     }
 
+    private void SaveAs()
+    {
+        using SaveFileDialog dialog = new()
+        {
+            DefaultExt = "txt",
+            Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*",
+            RestoreDirectory = true
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            File.WriteAllText(dialog.FileName, textBox.Text);
+            ShowMessage("File saved", MessageStatus.Success);
+        }
+        catch (Exception ex)
+        {
+            ShowMessage($"Failed to save file: {ex.Message}", MessageStatus.Error);
+        }
+    }
+
     private void TextBox_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Enter)
+        if (e.KeyData == (Keys.Control | Keys.Shift | Keys.S))
+        {
+            e.SuppressKeyPress = true;
+            SaveAs();
+        }
+        else if (e.KeyData == (Keys.Control | Keys.S))
+        {
+            e.SuppressKeyPress = true;
+            SaveDefaultText(showSuccess: true);
+        }
+        else if (e.KeyCode == Keys.Enter)
         {
             e.SuppressKeyPress = true;
 
